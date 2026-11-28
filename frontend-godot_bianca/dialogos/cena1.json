@@ -1,0 +1,7 @@
+{
+	"falas": [
+		{"nome": "Prof. Antonio", "texto": "Olá, sou Prof. Antônio, sou seu orientador. Quatro períodos se passaram. O semestre começou. O calor de Natal aperta, a fila do RU cresce e o prazo do trabalho já está na sua porta.", "sprite": "res://assets/personagens/apresentador/reitor_feliz.png"},
+		{"nome": "Prof. Antonio", "texto": "Cada decisão vai mexer com sua sanidade, suas notas, seu tempo e seu dinheiro. Do 4º até o 8º período, só uma coisa é certa:", "sprite": "res://assets/personagens/apresentador/reitor_feliz.png"},
+		{"nome": "Prof. Antonio", "texto": "ninguém sai da faculdade igual entrou. Bem-vindo(a) de volta à UFRN", "sprite": "res://assets/personagens/apresentador/reitor_feliz.png"}
+	]
+}

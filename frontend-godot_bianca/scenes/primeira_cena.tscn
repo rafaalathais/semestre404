@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://bhsyl6rgf30p2"]
+
+[ext_resource type="Script" uid="uid://cmbc5v2hrhr0l" path="res://script/primeira_cena.gd" id="1_60m0n"]
+[ext_resource type="Texture2D" uid="uid://cpevq8j7ysmn4" path="res://assets/cenarios/Pastel Pixel Campus Library Pond.png" id="1_ubp25"]
+[ext_resource type="PackedScene" uid="uid://behav8wjletkb" path="res://scenes/apresentador/apresentador.tscn" id="2_ubp25"]
+[ext_resource type="PackedScene" uid="uid://c0lrnk1w1u7ih" path="res://scenes/caixa_de_dialogo.tscn" id="3_60m0n"]
+
+[node name="primeiraCena" type="Control" unique_id=2063665035]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_60m0n")
+arquivo_dialogo = "res://dialogos/cena1.json"
+
+[node name="Fundo" type="TextureRect" parent="." unique_id=2037509418]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 9.0
+offset_right = 9.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_ubp25")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Personagem" parent="." unique_id=475265363 instance=ExtResource("2_ubp25")]
+layout_mode = 0
+offset_left = 1140.0
+offset_top = 158.0
+offset_right = 2394.0
+offset_bottom = 1412.0
+scale = Vector2(0.5, 0.5)
+
+[node name="CaixaDialogo" parent="." unique_id=22595638 instance=ExtResource("3_60m0n")]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 108.00001
+offset_top = -538.0
+offset_right = 372.0
+offset_bottom = 106.0
