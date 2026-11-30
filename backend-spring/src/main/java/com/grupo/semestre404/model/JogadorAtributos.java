@@ -16,6 +16,8 @@ public class JogadorAtributos {
     private double indiceNotas;
     private double dinheiro;
 
+    public JogadorAtributos() {}
+
     public JogadorAtributos(int sanidade, int tempo, double indiceNotas, double dinheiro) {
         this.sanidade = limitar(sanidade, SANIDADE_MIN, SANIDADE_MAX);
         this.tempo = limitar(tempo, TEMPO_MIN, TEMPO_MAX);
