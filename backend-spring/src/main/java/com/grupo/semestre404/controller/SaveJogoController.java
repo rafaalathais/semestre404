@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/estado-save")
+@RequestMapping("/save-jogo")
 @CrossOrigin(origins = "*")
 
 public class SaveJogoController {
@@ -28,5 +28,7 @@ public class SaveJogoController {
         public SaveJogo createEstado(@RequestBody SaveJogo estado) {
             return estadoSaveRepository.save(estado);
         }
+
+        
     
 }

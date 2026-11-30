@@ -1,5 +1,7 @@
 package com.grupo.semestre404.model;
+import jakarta.persistence.Embeddable;
 
+@Embeddable // Para que o Hibernate consiga gravar os atributos
 public class JogadorAtributos {
 
     public static final int SANIDADE_MIN = 0;
@@ -15,6 +17,9 @@ public class JogadorAtributos {
     private int tempo;
     private double indiceNotas;
     private double dinheiro;
+
+    // Construtor vazio obrigatório para o JPA/Hibernate reconstruir o objeto do MySQL
+    protected JogadorAtributos() {}
 
     public JogadorAtributos(int sanidade, int tempo, double indiceNotas, double dinheiro) {
         this.sanidade = limitar(sanidade, SANIDADE_MIN, SANIDADE_MAX);

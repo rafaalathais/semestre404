@@ -13,6 +13,7 @@ public class EventoRequestDTO {
     private double deltaDinheiro;
 
     // Escolha feita pelo jogador
+    private String deltaCodigoEvento; 
     private String deltaCodigoEscolha; 
     private String deltaCodigoCapitulo; 
 
@@ -28,6 +29,14 @@ public class EventoRequestDTO {
 
     public String getTipoEvento() { 
         return tipoEvento; 
+    }
+
+    public void setDeltaCodigoEvento(String deltaCodigoEvento) { 
+        this.deltaCodigoEvento = deltaCodigoEvento; 
+    }
+
+    public String getDeltaCodigoEvento() { 
+        return deltaCodigoEvento; 
     }
 
     public void setTipoEvento(String tipoEvento) { 

@@ -73,10 +73,3 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 texture_normal = ExtResource("5_8cyla")
 texture_hover = ExtResource("6_j2f2k")
-
-[node name="PainelConfig" type="Panel" parent="." unique_id=1782219740]
-layout_mode = 0
-offset_left = 46.0
-offset_top = 19.0
-offset_right = 86.0
-offset_bottom = 59.0
