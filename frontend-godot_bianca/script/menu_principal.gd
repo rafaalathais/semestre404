@@ -1,6 +1,10 @@
 extends Control
 
+<<<<<<< HEAD
 const CENA_JOGO := "res://scenes/primeira_cena.tscn"
+=======
+const CENA_JOGO := "res://scenes/historia_jogador.tscn"
+>>>>>>> origin/branch-julio
 
 @onready var painel_config: Panel = $PainelConfig
 @onready var btn_jogar: Control = $Botoes/BtnJogar

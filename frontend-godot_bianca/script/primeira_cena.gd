@@ -4,7 +4,11 @@ extends Control
 @export_file("*.json") var arquivo_dialogo: String
 @export_file("*.tscn") var proxima_cena: String
 
+<<<<<<< HEAD
 const CENA_MENU := "res://scenes/tela_inicial.tscn"
+=======
+const CENA_MENU := "res://menu_principal.tscn"
+>>>>>>> origin/branch-julio
 
 @onready var personagem: TextureRect = $Personagem
 @onready var caixa = $CaixaDialogo
@@ -38,6 +42,12 @@ func mostrar_fala() -> void:
 		personagem.visible = true
 	else:
 		personagem.visible = false
+<<<<<<< HEAD
+=======
+		
+	if fala.get("mostrar_hud", false) and has_node("HudAtributos"):
+		$HudAtributos.visible = true
+>>>>>>> origin/branch-julio
 
 func _input(event: InputEvent) -> void:
 	if falas.is_empty():

@@ -3,6 +3,10 @@
 [ext_resource type="Script" uid="uid://cmbc5v2hrhr0l" path="res://script/primeira_cena.gd" id="1_60m0n"]
 [ext_resource type="Texture2D" uid="uid://cpevq8j7ysmn4" path="res://assets/cenarios/Pastel Pixel Campus Library Pond.png" id="1_ubp25"]
 [ext_resource type="PackedScene" uid="uid://behav8wjletkb" path="res://scenes/apresentador/apresentador.tscn" id="2_ubp25"]
+<<<<<<< HEAD
+=======
+[ext_resource type="PackedScene" uid="uid://cydtgwp71hnvb" path="res://scenes/hud_atributosl.tscn" id="2_yk0h8"]
+>>>>>>> origin/branch-julio
 [ext_resource type="PackedScene" uid="uid://c0lrnk1w1u7ih" path="res://scenes/caixa_de_dialogo.tscn" id="3_60m0n"]
 
 [node name="primeiraCena" type="Control" unique_id=2063665035]
@@ -14,6 +18,10 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_60m0n")
 arquivo_dialogo = "res://dialogos/cena1.json"
+<<<<<<< HEAD
+=======
+proxima_cena = "uid://lrhgj3mgxwyl"
+>>>>>>> origin/branch-julio
 
 [node name="Fundo" type="TextureRect" parent="." unique_id=2037509418]
 layout_mode = 1
@@ -43,3 +51,14 @@ offset_left = 108.00001
 offset_top = -538.0
 offset_right = 372.0
 offset_bottom = 106.0
+<<<<<<< HEAD
+=======
+
+[node name="HudAtributos" parent="." unique_id=957700140 instance=ExtResource("2_yk0h8")]
+visible = false
+layout_mode = 1
+offset_left = 20.0
+offset_top = 20.0
+offset_right = -1600.0
+offset_bottom = -745.0
+>>>>>>> origin/branch-julio
