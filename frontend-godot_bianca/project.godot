@@ -11,12 +11,7 @@ config_version=5
 [application]
 
 config/name="semestre404"
-<<<<<<< HEAD
-run/main_scene="uid://buyix7rmih3wr"
-config/features=PackedStringArray("4.7", "Forward Plus")
-config/icon="res://icon.svg"
 
-=======
 run/main_scene="uid://cjwgq2y7hnfb4"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
@@ -25,7 +20,6 @@ config/icon="res://icon.svg"
 
 Jogo="*uid://556ekj556bao"
 
->>>>>>> origin/branch-julio
 [display]
 
 window/size/viewport_width=1920
