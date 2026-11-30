@@ -1,6 +1,8 @@
-package com.grupo.semestre404.model;
+package com.grupo.semestre404.service.evento;
 
 import com.grupo.semestre404.dto.EventoRequestDTO;
+import com.grupo.semestre404.model.Efeito;
+import com.grupo.semestre404.model.SaveJogo;
 
 import java.util.List;
 import java.util.Random;
@@ -53,7 +55,7 @@ public class EventoEscolhaCarta extends EventoEscolha {
     public void executarEventoEscolha(SaveJogo save) {
         Carta cartaSorteada = CARTAS.get(SORTEIO.nextInt(CARTAS.size()));
 
-        save.getJogadorAtributos().aplicar(cartaSorteada.getEfeito());
+        save.getAtributos().aplicar(cartaSorteada.getEfeito());
 
         // Essa é a parte lida pelo godot, que vai mostrar a carta sorteada para o jogador. 
         save.setCodigoEscolha(cartaSorteada.getCodigo());   

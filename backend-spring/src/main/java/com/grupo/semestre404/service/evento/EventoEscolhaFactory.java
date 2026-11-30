@@ -1,6 +1,7 @@
-package com.grupo.semestre404.model;
+package com.grupo.semestre404.service.evento;
 
 import com.grupo.semestre404.dto.EventoRequestDTO;
+
 import org.springframework.stereotype.Component;
 
 @Component

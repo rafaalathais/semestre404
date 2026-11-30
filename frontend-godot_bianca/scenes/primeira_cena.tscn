@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bhsyl6rgf30p2"]
 
-[ext_resource type="Script" uid="uid://cmbc5v2hrhr0l" path="res://script/primeira_cena.gd" id="1_60m0n"]
+[ext_resource type="Script" uid="uid://m42j54s1erl3" path="res://script/cenas_controle.gd" id="1_60m0n"]
 [ext_resource type="Texture2D" uid="uid://cpevq8j7ysmn4" path="res://assets/cenarios/Pastel Pixel Campus Library Pond.png" id="1_ubp25"]
 [ext_resource type="PackedScene" uid="uid://behav8wjletkb" path="res://scenes/apresentador/apresentador.tscn" id="2_ubp25"]
 [ext_resource type="PackedScene" uid="uid://c0lrnk1w1u7ih" path="res://scenes/caixa_de_dialogo.tscn" id="3_60m0n"]
