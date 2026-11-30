@@ -1,0 +1,141 @@
+[gd_scene format=3 uid="uid://br5iub30tllkf"]
+
+[ext_resource type="Script" uid="uid://kkcydluue2ba" path="res://script/escolha.gd" id="1_07snr"]
+[ext_resource type="Texture2D" uid="uid://bhpxwcsbxxqte" path="res://assets/cenarios/imdpordentro.png" id="2_tcuu6"]
+[ext_resource type="PackedScene" uid="uid://c0lrnk1w1u7ih" path="res://scenes/caixa_de_dialogo.tscn" id="4_tcuu6"]
+[ext_resource type="PackedScene" uid="uid://cydtgwp71hnvb" path="res://scenes/hud_atributosl.tscn" id="5_07snr"]
+[ext_resource type="Texture2D" uid="uid://0dr547pmahj7" path="res://assets/botoes/caixaopcao.png" id="5_ibl6a"]
+[ext_resource type="Texture2D" uid="uid://dtne4xrl0g6ju" path="res://assets/botoes/caixaopcao_selecionada.png" id="6_m4cqe"]
+[ext_resource type="Texture2D" uid="uid://ceimmmdt0ctjr" path="res://assets/botoes/caixaopcao_bloqueada.png" id="7_7qedk"]
+[ext_resource type="FontFile" uid="uid://cwtxcdranakno" path="res://assets/caixa de dialogo/PixelifySans-VariableFont_wght.ttf" id="8_a08l6"]
+
+[node name="escolha" type="Control" unique_id=2063665035]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_07snr")
+arquivo_escolha = "res://dialogos/periodo4.json"
+
+[node name="Fundo" type="TextureRect" parent="." unique_id=2037509418]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 9.0
+offset_right = 9.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_tcuu6")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="HudAtributos" parent="." unique_id=957700140 instance=ExtResource("5_07snr")]
+visible = false
+layout_mode = 1
+offset_left = 20.0
+offset_top = 20.0
+offset_right = -1600.0
+offset_bottom = -745.0
+
+[node name="Opcoes" type="VBoxContainer" parent="." unique_id=480789035]
+layout_mode = 0
+offset_left = 520.0
+offset_top = 70.0
+offset_right = 560.0
+offset_bottom = 110.0
+theme_override_constants/separation = 15
+
+[node name="Opcao1" type="TextureButton" parent="Opcoes" unique_id=1280807302]
+custom_minimum_size = Vector2(880, 150)
+layout_mode = 2
+texture_normal = ExtResource("5_ibl6a")
+texture_pressed = ExtResource("6_m4cqe")
+texture_hover = ExtResource("6_m4cqe")
+texture_disabled = ExtResource("7_7qedk")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Texto" type="Label" parent="Opcoes/Opcao1" unique_id=911639439]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 73.0
+offset_top = 23.0
+offset_right = -66.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.41960785, 0.05882353, 0.101960786, 1)
+theme_override_fonts/font = ExtResource("8_a08l6")
+theme_override_font_sizes/font_size = 30
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Opcao2" type="TextureButton" parent="Opcoes" unique_id=905292818]
+custom_minimum_size = Vector2(880, 150)
+layout_mode = 2
+texture_normal = ExtResource("5_ibl6a")
+texture_pressed = ExtResource("6_m4cqe")
+texture_hover = ExtResource("6_m4cqe")
+texture_disabled = ExtResource("7_7qedk")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Texto" type="Label" parent="Opcoes/Opcao2" unique_id=138311785]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 73.0
+offset_top = 23.0
+offset_right = -66.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.41960785, 0.05882353, 0.101960786, 1)
+theme_override_fonts/font = ExtResource("8_a08l6")
+theme_override_font_sizes/font_size = 30
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Opcao3" type="TextureButton" parent="Opcoes" unique_id=658691041]
+custom_minimum_size = Vector2(880, 150)
+layout_mode = 2
+texture_normal = ExtResource("5_ibl6a")
+texture_pressed = ExtResource("6_m4cqe")
+texture_hover = ExtResource("6_m4cqe")
+texture_disabled = ExtResource("7_7qedk")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Texto" type="Label" parent="Opcoes/Opcao3" unique_id=1126378984]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 73.0
+offset_top = 23.0
+offset_right = -66.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.41960785, 0.05882353, 0.101960786, 1)
+theme_override_fonts/font = ExtResource("8_a08l6")
+theme_override_font_sizes/font_size = 30
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="CaixaDialogo" parent="." unique_id=22595638 instance=ExtResource("4_tcuu6")]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 108.00001
+offset_top = -538.0
+offset_right = 372.0
+offset_bottom = 106.0
