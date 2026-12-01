@@ -91,9 +91,8 @@ func _input(event: InputEvent) -> void:
 func _on_opcao(op: Dictionary) -> void:
 	if estado != Estado.ESCOLHENDO:
 		return
-	# Aplica o efeito localmente (multiplicado pela grade escolhida)
-	Jogo.aplicar_efeito(op.get("efeito", {}), Jogo.fator_grade)
-	hud.atualizar(Jogo.sanidade, Jogo.notas, Jogo.tempo, Jogo.dinheiro)
+ # Chama o envio para o Spring Boot (que já atualiza os atributos locais e a HUD!)
+	_ao_confirmar_escolha(op)
 
 	if op.has("flag"):
 		Jogo.set(op["flag"], true)
