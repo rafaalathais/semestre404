@@ -4,6 +4,7 @@ extends Control
 @export_file("*.tscn") var proxima_cena: String
 
 const CENA_MENU := "res://menu_principal.tscn"
+const CENA_FINAL := "res://scenes/final.tscn"
 var dados_evento: Dictionary = {}
 
 enum Estado { SITUACAO, ESCOLHENDO, CONSEQUENCIA }
@@ -90,9 +91,10 @@ func _input(event: InputEvent) -> void:
 func _on_opcao(op: Dictionary) -> void:
 	if estado != Estado.ESCOLHENDO:
 		return
-	# Chama o envio para o Spring Boot (que já atualiza os atributos locais e a HUD!)
-	_ao_confirmar_escolha(op)
-	
+	# Aplica o efeito localmente (multiplicado pela grade escolhida)
+	Jogo.aplicar_efeito(op.get("efeito", {}), Jogo.fator_grade)
+	hud.atualizar(Jogo.sanidade, Jogo.notas, Jogo.tempo, Jogo.dinheiro)
+
 	if op.has("flag"):
 		Jogo.set(op["flag"], true)
 	opcoes.visible = false
@@ -101,8 +103,10 @@ func _on_opcao(op: Dictionary) -> void:
 
 
 func avancar() -> void:
+	# Final brusco: algum atributo chegou no limite mínimo
 	if Jogo.atingiu_limite_minimo():
-		push_warning("Final brusco: cena de final ainda não existe.")
+		get_tree().change_scene_to_file(CENA_FINAL)
+		return
 	if proxima_cena != "":
 		get_tree().change_scene_to_file(proxima_cena)
 	else:

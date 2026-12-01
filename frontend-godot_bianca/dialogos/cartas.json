@@ -1,0 +1,25 @@
+{
+	"cartas": [
+		{"id": 1, "tipo": "sorte", "titulo": "Aula cancelada!", "texto": "O professor avisou às 7h que não vem. Você dorme mais duas horas e acorda outra pessoa.", "efeito": {"tempo": 20, "sanidade": 10}},
+		{"id": 2, "tipo": "sorte", "titulo": "Xerox salvadora", "texto": "Alguém da turma fotografou o caderno inteiro e te mandou. Você nem pediu.", "efeito": {"notas": 10, "tempo": 10}},
+		{"id": 3, "tipo": "sorte", "titulo": "RU com fila vazia", "texto": "Você chegou no horário do almoço e não tinha ninguém. Ninguém sabe explicar como.", "efeito": {"tempo": 10, "sanidade": 10}},
+		{"id": 4, "tipo": "sorte", "titulo": "Prazo estendido", "texto": "O professor prorrogou a entrega por mais uma semana. Você já estava no desespero.", "efeito": {"tempo": 20, "sanidade": 10}},
+		{"id": 5, "tipo": "sorte", "titulo": "Caiu o que você estudou", "texto": "Justo os três tópicos que você revisou caíram na prova. Parece coisa do destino.", "efeito": {"notas": 20}},
+		{"id": 6, "tipo": "sorte", "titulo": "Wi-Fi funcionando", "texto": "O Wi-Fi da universidade resolveu colaborar no dia do envio. Milagre acadêmico.", "efeito": {"tempo": 10, "sanidade": 10}},
+		{"id": 7, "tipo": "sorte", "titulo": "Ponto extra surpresa", "texto": "O professor deu meio ponto só porque você chegou no horário. Anote a data.", "efeito": {"notas": 10}},
+		{"id": 8, "tipo": "sorte", "titulo": "Grupo que trabalha", "texto": "Todo mundo fez a sua parte no prazo, sem cobrança. Alguém fez uma promessa.", "efeito": {"notas": 10, "sanidade": 10, "tempo": 10}},
+		{"id": 9, "tipo": "sorte", "titulo": "Achou a sala", "texto": "Bloco, andar e sala certos de primeira, sem se perder. Já pode se considerar veterano.", "efeito": {"tempo": 10, "sanidade": 10}},
+		{"id": 10, "tipo": "sorte", "titulo": "Café grátis", "texto": "A cantina errou a conta e te deu o café. Você aceitou o presente do universo.", "efeito": {"dinheiro": 5, "sanidade": 10}},
+
+		{"id": 11, "tipo": "azar", "titulo": "Dormiu no ônibus", "texto": "Você acordou no ponto final, a 12 paradas da faculdade. A primeira aula já era.", "efeito": {"tempo": -20, "notas": -10}},
+		{"id": 12, "tipo": "azar", "titulo": "Prova-surpresa", "texto": "O professor soltou 'uma avaliaçãozinha rápida' e sua mochila nunca pareceu tão inútil.", "efeito": {"notas": -20, "sanidade": -10}},
+		{"id": 13, "tipo": "azar", "titulo": "Notebook sem bateria", "texto": "Você esqueceu o carregador e a tomada da sala está quebrada. Hoje o caderno vai ter que servir.", "efeito": {"notas": -10, "tempo": -10}},
+		{"id": 14, "tipo": "azar", "titulo": "Fila do RU gigante", "texto": "A fila dá a volta no prédio, e quando chega a sua vez só sobrou o arroz.", "efeito": {"tempo": -10, "sanidade": -10}},
+		{"id": 15, "tipo": "azar", "titulo": "Grupo fantasma", "texto": "Todo mundo sumiu um dia antes da apresentação. O chat só mostra 'visualizado'.", "efeito": {"sanidade": -20, "notas": -10}},
+		{"id": 16, "tipo": "azar", "titulo": "Trabalho perdido", "texto": "O arquivo não salvou e foram embora três horas de trabalho. Ctrl+S virou religião.", "efeito": {"tempo": -20, "sanidade": -10}},
+		{"id": 17, "tipo": "azar", "titulo": "Sala errada", "texto": "Quinze minutos de aula que não era a sua, até o professor perguntar seu nome.", "efeito": {"tempo": -10, "sanidade": -10}},
+		{"id": 18, "tipo": "azar", "titulo": "Chuva sem guarda-chuva", "texto": "Choveu no exato momento em que você saiu do bloco. A mochila e a dignidade encharcaram.", "efeito": {"sanidade": -10, "dinheiro": -20}},
+		{"id": 19, "tipo": "azar", "titulo": "Resumo errado", "texto": "Você estudou a matéria da prova passada e a nova é totalmente diferente.", "efeito": {"notas": -20, "tempo": -10}},
+		{"id": 20, "tipo": "azar", "titulo": "Reunião às 7h", "texto": "Seu grupo marcou cedo, e você é o único que chegou na hora. Os outros 'já estão chegando'.", "efeito": {"tempo": -10, "sanidade": -10}}
+	]
+}

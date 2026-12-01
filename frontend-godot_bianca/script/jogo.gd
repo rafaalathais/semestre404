@@ -32,6 +32,9 @@ var nome_grade: String = ""
 
 var periodo: int = 4
 
+# Cartas já vistas (não zera no reiniciar, para o ciclo continuar entre partidas)
+var cartas_vistas: Array = []
+
 func reiniciar() -> void:
 	sanidade = 70
 	tempo = 70

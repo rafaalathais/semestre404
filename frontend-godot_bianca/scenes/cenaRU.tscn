@@ -20,6 +20,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_6dyfi")
 arquivo_escolha = "res://dialogos/cenaRU.json"
+proxima_cena = "uid://bcecbh1onfk5b"
 
 [node name="Fundo" type="TextureRect" parent="." unique_id=1391628202]
 layout_mode = 1
