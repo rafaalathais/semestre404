@@ -5,6 +5,9 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 
+/**
+ * Representa um jogador no sistema, contendo informações de autenticação como username e senha.
+ */
 @Entity
 
 public class Jogador {

@@ -13,6 +13,10 @@ import org.springframework.stereotype.Service;
 
 import java.util.Optional;
 
+/**
+ * Serviço responsável por gerenciar o ciclo de vida do save,
+ * autenticação de jogadores e aplicação polimórfica de eventos e finais.
+ */
 @Service
 public class SaveJogoService {
 
@@ -30,6 +34,14 @@ public class SaveJogoService {
         this.eventoEscolhaFactory = eventoEscolhaFactory;
     }
 
+    /**
+     * Realiza o login ou cadastro de um jogador com base no username e senha fornecidos.
+     *
+     * @param username O nome de usuário do jogador.
+     * @param senha    A senha do jogador.
+     * @return O objeto SaveJogo correspondente ao jogador autenticado ou recém-cadastrado.
+     * @throws RegraJogoException Se ocorrer algum erro durante o processo de login ou cadastro.
+     */
     public SaveJogo loginOuCadastrar(String username, String senha) throws RegraJogoException {
         if (username == null || username.isBlank() || senha == null || senha.isBlank()) {
             throw new RegraJogoException("Usuário e senha são obrigatórios!");
@@ -51,6 +63,14 @@ public class SaveJogoService {
         return saveJogoRepository.save(novoSave);
     }
 
+    /**
+     * Processa uma jogada enviada pelo front-end Godot, aplicando efeitos
+     * e avaliando conquistas e finais elegíveis.
+     *
+     * @param dto Objeto contendo os detalhes do evento e do save.
+     * @return O objeto SaveJogo atualizado após a execução do evento.
+     * @throws RegraJogoException Se ocorrer algum erro durante o processamento da jogada.
+     */
     public SaveJogo processarJogada(EventoRequestDTO dto) throws RegraJogoException {
         SaveJogo save = saveJogoRepository.findById(dto.getSaveId())
                 .orElseThrow(() -> new RegraJogoException("Save não encontrado para o ID: " + dto.getSaveId()));

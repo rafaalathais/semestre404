@@ -1,11 +1,12 @@
 package com.grupo.semestre404.model;
 import com.grupo.semestre404.service.finalJogador.FinalJogador;
 import jakarta.persistence.*;
-import java.util.ArrayList;
-import java.util.List;
 
+/**
+ * Representa o estado de um jogo salvo, incluindo informações sobre o jogador, atributos do jogador,
+ * evento atual, escolha atual, capítulo atual e final alcançado.
+ */
 @Entity
-
 public class SaveJogo {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -38,7 +39,13 @@ public class SaveJogo {
         this.finalJogador = null;
     }
 
-      public void definirFinal(FinalJogador finalAlcancado) {
+    /**
+    * Define o final alcançado pelo jogador e atualiza o título do final.
+    * @param finalAlcancado o final alcançado pelo jogador
+    * @return void
+    * @throws Nenhuma exceção é lançada por este método.
+    */
+    public void definirFinal(FinalJogador finalAlcancado) {
         this.finalJogador = finalAlcancado;
         if (finalAlcancado != null) {
             this.tituloFinalAlcancado = finalAlcancado.getTitulo();

@@ -31,15 +31,21 @@ semestre404/
 * **`EventoEscolha` (`service/evento`):** Classe abstrata que define o contrato `executarEventoEscolha(SaveJogo save)` para processar qualquer decisão tomada pelo jogador no Godot.
   * **Subclasses Concretas:** `EventoEscolhaCarta` (sorteio de eventos aleatórios de sorte/azar), `EventoEscolhaDialogo` (escolhas narrativas) e `EventoEscolhaGrade` (aplica multiplicadores de dificuldade conforme a grade curricular escolhida).
 * **`FinalJogador` (`service/finaljogo`):** Classe abstrata que encapsula `titulo` e `descricao` (`protected`) e define o método abstrato `verificarElegibilidade(JogadorAtributos attr)`.
-  * **Subclasses Concretas:** `FinalJogadorAcademico`, `FinalJogadorEmpreendedor`, `FinalJogadorBurnout` e `FinalJogadorJubilado`.
+  * **Subclasses Concretas:** `FinalJogadorAcademico`, `FinalJogadorEmpreendedor`, `FinalJogadorBurnout` e `FinalJogadorJubilado`. 
 
-### 4. Tratamento de Exceções e Testes Unitários
+### 2. Interface 
+
+### 3. Tratamento de Exceções e Testes Unitários
 * **Exceções:** A classe `RegraJogoException` trata violações de regras de negócio (como credenciais inválidas no login, save inexistente ou saldo insuficiente para cartas), sendo capturada no `SaveJogoController` para retornar respostas HTTP adequadas (`400` / `401`) ao Godot.
 * **Testes Unitários:** Implementados com **JUnit 5** em `src/test/java`, validando os limites de encapsulamento do `JogadorAtributos`, a criação de instâncias na Factory, o polimorfismo das conquistas/finais e o lançamento de exceções.
 
-### 5. Padrões de Projeto e Justificativas
+### 4. Padrões de Projeto e Justificativas
 * **Factory (`EventoEscolhaFactory`):** Centraliza a criação das subclasses de `EventoEscolha` a partir do campo `tipoEvento` recebido no `EventoRequestDTO`. *Justificativa:* Evita condicionais espalhadas pelo `Service` e `Controller` e facilita a adição de novos tipos de eventos sem modificar o fluxo existente (Princípio Aberto/Fechado).
 * **Arquitetura em Camadas:** Separação entre apresentação (Godot), camada de entrada REST (`controller`), regras de negócio em Java puro (`service`) e persistência (`repository` / `model`), isolando a lógica de domínio da infraestrutura de banco de dados.
+
+### 5. Documentação e Diagrmas UML
+* **Diagramas UML**: Os diagrams das classes mais importantes do projeto com uso dos conceitos de relacinamentos de classes como associação, agregação, herança e composição.
+* **Documentação**: Documentação do projeto gerado com javadoc a partir do plugin fornecido pelo Maven. `./mvnw javadoc:javadoc "-Ddoclint=none"` gera a documentação que fica localizada originalmente na pasta target/.
 
 ## Como Executar o Projeto
 
@@ -48,7 +54,7 @@ semestre404/
 * **MySQL Server 8+** rodando localmente
 * **Godot Engine 4.7+**
 
-### 1. Configurar e Rodar o Back-end (Spring Boot)
+### Configurar e Rodar o Back-end 
 1. Certifique-se de que o serviço do MySQL está ativo na porta `3306`.
 2. Abra o arquivo `backend-spring/src/main/resources/application.properties` e configure o usuário e senha do seu MySQL local (o banco `semestre404` será criado automaticamente):
    ```properties
@@ -64,18 +70,15 @@ semestre404/
    ```
    *(A API estará disponível em `http://localhost:8080`)*.
 
-### 2. Executar os Testes Unitários (JUnit)
+### Executar os Testes Unitários (JUnit)
 Na pasta `backend-spring`, execute:
 ```bash
 ./mvnw test
 ```
 
-### 3. Rodar o Front-end (Godot)
+### Rodar o Front-end (Godot)
 1. Abra o **Godot Engine 4**, clique em **Importar** e selecione o arquivo `frontend-godot/project.godot`.
 2. Com o back-end rodando na porta `8080`, aperte **F5** no Godot para iniciar o jogo a partir da tela de login.
-
-
-
 
 
 ## Autores
