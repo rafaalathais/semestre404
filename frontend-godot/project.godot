@@ -18,7 +18,6 @@ config/icon="res://icon.svg"
 [autoload]
 
 Jogo="*uid://556ekj556bao"
-Jogo="*uid://556ekj556bao"
 
 [display]
 

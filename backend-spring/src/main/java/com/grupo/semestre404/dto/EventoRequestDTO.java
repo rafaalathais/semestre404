@@ -1,5 +1,9 @@
 package com.grupo.semestre404.dto;
 
+/**
+ * DTO (Data Transfer Object) para representar uma requisição de evento no jogo.
+ * Contém informações sobre o evento, alterações nos atributos do jogador e a escolha feita pelo jogador.
+ */
 public class EventoRequestDTO {
 
     private Long saveId;
