@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c813fs4hnaf10" path="res://script/conquistas.gd" id="1_qbjua"]
 [ext_resource type="Texture2D" uid="uid://b8adnqcjag2sv" path="res://assets/cenarios/imdporfora.png" id="2_saqxf"]
-[ext_resource type="Texture2D" uid="uid://dt1cwqrsnoefe" path="res://assets/caixa de dialogo/conquistamentesa.png" id="3_qbjua"]
+[ext_resource type="Texture2D" uid="uid://ccbse7ob1nwv3" path="res://assets/caixa de dialogo/conquistamentesa.png" id="3_qbjua"]
 [ext_resource type="Texture2D" uid="uid://bx6wos38epdsc" path="res://assets/caixa de dialogo/conquistamilionario.png" id="4_ab4xd"]
 [ext_resource type="Texture2D" uid="uid://0dr547pmahj7" path="res://assets/botoes/caixaopcao.png" id="5_2b5so"]
 [ext_resource type="Texture2D" uid="uid://dtne4xrl0g6ju" path="res://assets/botoes/caixaopcao_selecionada.png" id="6_q4aey"]
