@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://hlkxl2ubuw6i"]
+
+[ext_resource type="Script" uid="uid://cmlqufblgwxoh" path="res://script/tela_login.gd" id="1_6vh5b"]
+[ext_resource type="Texture2D" uid="uid://bhpxwcsbxxqte" path="res://assets/cenarios/imdpordentro.png" id="2_6vh5b"]
+[ext_resource type="FontFile" uid="uid://cwtxcdranakno" path="res://assets/caixa de dialogo/PixelifySans-VariableFont_wght.ttf" id="3_mbdsm"]
+
+[node name="tela_login" type="Control" unique_id=589408554]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_6vh5b")
+
+[node name="Fundo" type="TextureRect" parent="." unique_id=650493891]
+modulate = Color(1, 1, 1, 0.69000006)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = 4.0
+offset_right = 2.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_6vh5b")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Label" type="Label" parent="." unique_id=689373318]
+layout_mode = 0
+offset_left = 617.0
+offset_top = 143.0
+offset_right = 1366.0
+offset_bottom = 288.0
+theme_override_colors/font_color = Color(0.80888695, 0.12315822, 0, 1)
+theme_override_fonts/font = ExtResource("3_mbdsm")
+theme_override_font_sizes/font_size = 120
+text = "Bem vindo(a)!"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=133393051]
+layout_mode = 0
+offset_left = 572.0
+offset_top = 342.0
+offset_right = 1473.0
+offset_bottom = 704.0
+theme_override_constants/separation = 50
+alignment = 1
+
+[node name="username" type="LineEdit" parent="VBoxContainer" unique_id=854749104]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_mbdsm")
+theme_override_font_sizes/font_size = 50
+placeholder_text = "Digite seu username"
+
+[node name="senha" type="LineEdit" parent="VBoxContainer" unique_id=144144449]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_mbdsm")
+theme_override_font_sizes/font_size = 50
+placeholder_text = "Digite sua senha"
+
+[node name="Button" type="Button" parent="." unique_id=1776042773]
+layout_mode = 0
+offset_left = 1422.0
+offset_top = 753.0
+offset_right = 1666.0
+offset_bottom = 859.0
+theme_override_fonts/font = ExtResource("3_mbdsm")
+theme_override_font_sizes/font_size = 35
+text = "Entrar"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

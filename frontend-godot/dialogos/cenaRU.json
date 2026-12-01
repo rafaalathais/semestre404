@@ -1,0 +1,25 @@
+{
+  "codigoEvento": "evento_ru_p4",
+  "tipoEvento": "DIALOGO",
+  "falas": [
+	{
+	  "nome": "Colega de Turma",
+	  "texto": "Finalmente, podemos ir almoçar! Estava pensonado nisso desde o M12. A fila do RU está enorme hoje! O que vamos fazer?",
+	  "sprite": "res://assets/personagens/personagem2/personagem2.padrao.png",
+	  "opcoes": [
+		{
+		  "codigoEscolha": "encarar_fila_ru",
+		  "consequencia": "Já pode esquecer de chegar a tempo da próxima aula!",
+		  "texto": "Encarar a fila",
+		  "efeitos": { "dinheiro": -3.0, "tempo": -10, "sanidade": -5, "indiceNotas": 0.0 }
+		},
+		{
+		  "codigoEscolha": "comer_fora",
+		  "texto": "Comer no Natal Shopping",
+		  "consequencia": "As comidas desse shopping são muito caras, mas pelo menos não enfreterei a fila quilomêtrica do RU!",
+		  "efeitos": { "dinheiro": -35.0, "tempo": 0, "sanidade": 10, "indiceNotas": 0.0 }
+		}
+	  ]
+	}
+  ]
+}

@@ -3,6 +3,10 @@ package com.grupo.semestre404.model;
 import com.grupo.semestre404.service.finalJogador.FinalJogador;
 import jakarta.persistence.*;
 
+/**
+ * Representa o estado de um jogo salvo, incluindo informações sobre o jogador, atributos do jogador,
+ * evento atual, escolha atual, capítulo atual e final alcançado.
+ */
 @Entity
 public class SaveJogo {
     @Id
@@ -30,15 +34,24 @@ public class SaveJogo {
     private FinalJogador finalJogador;
 
     protected SaveJogo() {} // Obrigatório para o JPA
+   
+    public SaveJogo(Jogador jogador) {
 
-    public SaveJogo(Jogador jogador, JogadorAtributos jogadorAtributos, String codigoEvento, String codigoEscolha) {
         this.jogador = jogador;
         this.jogadorAtributos = JogadorAtributos.inicial();
         this.codigoEvento = "dialogo_01";
         this.codigoCapitulo = "cena_01";
         this.codigoEscolha = null;
         this.finalJogador = null;
+        this.dificuldadeGrade = DificuldadeGrade.FACIL;
     }
+    
+    /**
+    * Define o final alcançado pelo jogador e atualiza o título do final.
+    * @param finalAlcancado o final alcançado pelo jogador
+    * @return void
+    * @throws Nenhuma exceção é lançada por este método.
+    */
 
     public void definirFinal(FinalJogador finalAlcancado) {
         this.finalJogador = finalAlcancado;

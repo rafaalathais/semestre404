@@ -1,5 +1,9 @@
 package com.grupo.semestre404.dto;
 
+/**
+ * DTO (Data Transfer Object) para representar uma requisição de evento no jogo.
+ * Contém informações sobre o evento, alterações nos atributos do jogador e a escolha feita pelo jogador.
+ */
 public class EventoRequestDTO {
 
     private Long saveId;
@@ -16,6 +20,7 @@ public class EventoRequestDTO {
     private String deltaCodigoEvento; 
     private String deltaCodigoEscolha; 
     private String deltaCodigoCapitulo; 
+    private String dificuldadeGrade;
 
     public EventoRequestDTO() { }
 
@@ -84,5 +89,16 @@ public class EventoRequestDTO {
     
     public void setDeltaCodigoCapitulo(String v) { 
         this.deltaCodigoCapitulo = v;
+
     }
+
+    public String getDificuldadeGrade() {
+        return dificuldadeGrade;
+    }
+
+    public void setDificuldadeGrade(String dificuldadeGrade) {
+        this.dificuldadeGrade = dificuldadeGrade;
+    }
+
+
 }

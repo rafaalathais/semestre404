@@ -31,6 +31,7 @@ build/
 
 ### VS Code ###
 .vscode/
+.github/
 
 # Configurações locais e credenciais sensíveis
 backend-spring/src/main/resources/application-local.properties

@@ -1,0 +1,9 @@
+com.grupo.semestre404
+com.grupo.semestre404.controller
+com.grupo.semestre404.dto
+com.grupo.semestre404.exception
+com.grupo.semestre404.model
+com.grupo.semestre404.repository
+com.grupo.semestre404.service
+com.grupo.semestre404.service.evento
+com.grupo.semestre404.service.finalJogador
