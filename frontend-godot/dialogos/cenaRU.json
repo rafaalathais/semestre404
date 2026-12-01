@@ -11,13 +11,13 @@
 		  "codigoEscolha": "encarar_fila_ru",
 		  "consequencia": "Já pode esquecer de chegar a tempo da próxima aula!",
 		  "texto": "Encarar a fila",
-		  "efeitos": { "dinheiro": -3.0, "tempo": -10, "sanidade": -5, "indiceNotas": 0.0 }
+		  "efeitos": { "dinheiro": 0, "tempo": -30, "sanidade": -20, "indiceNotas": 0.0 }
 		},
 		{
 		  "codigoEscolha": "comer_fora",
 		  "texto": "Comer no Natal Shopping",
 		  "consequencia": "As comidas desse shopping são muito caras, mas pelo menos não enfreterei a fila quilomêtrica do RU!",
-		  "efeitos": { "dinheiro": -35.0, "tempo": 0, "sanidade": 10, "indiceNotas": 0.0 }
+		  "efeitos": { "dinheiro": -30, "tempo": 0, "sanidade": 20, "indiceNotas": 0.0 }
 		}
 	  ]
 	}

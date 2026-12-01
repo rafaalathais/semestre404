@@ -5,6 +5,8 @@ extends Control
 
 const CENA_MENU := "res://menu_principal.tscn"
 
+const CENA_FINAL := "res://scenes/final.tscn"
+
 var dados_evento: Dictionary = {}
 
 enum Estado { SITUACAO, ESCOLHENDO, CONSEQUENCIA }
@@ -105,6 +107,7 @@ func _on_opcao(op: Dictionary) -> void:
 		return
 
 	if aguardando or Jogo.requisicao_em_andamento:
+		print("Escolha bloqueada")
 		return
 
 	aguardando = true
@@ -112,22 +115,13 @@ func _on_opcao(op: Dictionary) -> void:
 	opcoes.visible = false
 
 	_ao_confirmar_escolha(op)
-	if estado != Estado.ESCOLHENDO:
-		return
-
-	# Chama o envio para o Spring Boot (que já atualiza os atributos locais e a HUD!)
-	_ao_confirmar_escolha(op)
-	
-	if op.has("flag"):
-		Jogo.set(op["flag"], true)
-	opcoes.visible = false
-	estado = Estado.CONSEQUENCIA
-	caixa.mostrar_fala(dados.get("nome", "Narrador"), op["consequencia"])
 
 
 func avancar() -> void:
+	# Final brusco: algum atributo chegou no limite mínimo
 	if Jogo.atingiu_limite_minimo():
-		push_warning("Final brusco: cena de final ainda não existe.")
+		get_tree().change_scene_to_file(CENA_FINAL)
+		return
 	if proxima_cena != "":
 		get_tree().change_scene_to_file(proxima_cena)
 	else:
@@ -136,8 +130,14 @@ func avancar() -> void:
 func _ao_confirmar_escolha(opcao_selecionada: Dictionary) -> void:
 	var tipo: String = dados_evento.get("tipoEvento", "DIALOGO")
 	var cod_evento: String = dados_evento.get("codigoEvento", "evento_sem_codigo")
-	Jogo.enviar_jogada(tipo, "periodo_" + str(Jogo.periodo), cod_evento, opcao_selecionada)
 
+	Jogo.enviar_jogada(
+		tipo,
+		"periodo_" + str(Jogo.periodo),
+		cod_evento,
+		opcao_selecionada
+	)
+	
 func _on_jogada_processada(sucesso: bool, mensagem: String) -> void:
 
 	if not aguardando:
@@ -150,6 +150,12 @@ func _on_jogada_processada(sucesso: bool, mensagem: String) -> void:
 		opcoes.visible = true
 		return
 
+	print("Atributos retornados pelo Java:")
+	print("Sanidade: ", Jogo.sanidade)
+	print("Tempo: ", Jogo.tempo)
+	print("Notas: ", Jogo.notas)
+	print("Dinheiro: ", Jogo.dinheiro)
+
 	var op: Dictionary = escolha_pendente
 
 	if op.has("flag"):
@@ -161,4 +167,3 @@ func _on_jogada_processada(sucesso: bool, mensagem: String) -> void:
 		dados.get("nome", "Narrador"),
 		op["consequencia"]
 	)
-

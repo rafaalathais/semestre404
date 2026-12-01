@@ -2,17 +2,12 @@ extends Control
 
 const CENA_JOGO := "res://scenes/historia_jogador.tscn"
 
-
-@onready var painel_config: Panel = $PainelConfig
 @onready var btn_jogar: Control = $Botoes/BtnJogar
-@onready var btn_config: Control = $Botoes/BtnConfig
 @onready var btn_sair: Control = $Botoes/BtnSair
 
 func _ready() -> void:
-	painel_config.visible = false
 
 	btn_jogar.pressed.connect(_on_jogar)
-	btn_config.pressed.connect(_on_config)
 	btn_sair.pressed.connect(_on_sair)
 
 	# Lista de botões com efeito de hover
@@ -22,12 +17,6 @@ func _ready() -> void:
 
 func _on_jogar() -> void:
 	get_tree().change_scene_to_file(CENA_JOGO)
-
-func _on_config() -> void:
-	painel_config.visible = true
-
-func _on_voltar() -> void:
-	painel_config.visible = false
 
 func _on_sair() -> void:
 	get_tree().quit()

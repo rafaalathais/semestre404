@@ -5,7 +5,7 @@ extends Control
 @export_file("*.tscn") var proxima_cena: String
 
 
-const CENA_MENU := "res://menu_principal.tscn"
+const CENA_MENU := "res://scenes/menu_principal.tscn"
 
 @onready var personagem: TextureRect = $Personagem
 @onready var caixa = $CaixaDialogo

@@ -18,8 +18,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_07snr")
 arquivo_escolha = "res://dialogos/periodo4.json"
-
-proxima_cena = "uid://dvtgmku0yk2c6"
+proxima_cena = "uid://cujiqas4sicrl"
 
 [node name="Fundo" type="TextureRect" parent="." unique_id=2037509418]
 layout_mode = 1
@@ -35,7 +34,6 @@ expand_mode = 1
 stretch_mode = 6
 
 [node name="HudAtributos" parent="." unique_id=957700140 instance=ExtResource("5_07snr")]
-
 layout_mode = 1
 offset_left = 20.0
 offset_top = 20.0

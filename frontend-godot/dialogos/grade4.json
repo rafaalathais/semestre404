@@ -2,57 +2,57 @@
   "codigoEvento": "grade_periodo_4",
   "tipoEvento": "GRADE",
   "opcoes": [
-    {
-      "codigoEscolha": "grade_leve",
-      "titulo": "Grade Leve",
-      "fator": 1.0,
-      "disciplinas": [
-        {"nome": "Linguagem de Prog. II", "nivel": "Fácil"},
-        {"nome": "ED Básicas II", "nivel": "Fácil"},
-        {"nome": "Redes de Computadores", "nivel": "Fácil"}
-      ],
-      "efeitos": {
-        "sanidade": 10,
-        "tempo": 15,
-        "indiceNotas": 5.0,
-        "dinheiro": 0.0
-      }
-    },
-    {
-      "codigoEscolha": "grade_media",
-      "titulo": "Grade Equilibrada",
-      "fator": 1.25,
-      "disciplinas": [
-        {"nome": "Linguagem de Prog. II", "nivel": "Mediana"},
-        {"nome": "ED Básicas II", "nivel": "Mediana"},
-        {"nome": "Sistemas Operacionais", "nivel": "Mediana"},
-        {"nome": "Cálculo Dif. e Integral I", "nivel": "Mediana"}
-      ],
-      "efeitos": {
-        "sanidade": -5,
-        "tempo": 0,
-        "indiceNotas": 10.0,
-        "dinheiro": 0.0
-      }
-    },
-    {
-      "codigoEscolha": "grade_pesada",
-      "titulo": "Grade Pesada",
-      "fator": 1.5,
-      "disciplinas": [
-        {"nome": "Linguagem de Prog. II", "nivel": "Difícil"},
-        {"nome": "ED Básicas II", "nivel": "Difícil"},
-        {"nome": "Sistemas Operacionais", "nivel": "Difícil"},
-        {"nome": "Cálculo Dif. e Integral I", "nivel": "Difícil"},
-        {"nome": "Fund. Matemáticos da Comp.", "nivel": "Difícil"},
-        {"nome": "Álgebra Linear p/ Comp.", "nivel": "Difícil"}
-      ],
-      "efeitos": {
-        "sanidade": -20,
-        "tempo": -15,
-        "indiceNotas": 20.0,
-        "dinheiro": 0.0
-      }
-    }
+	{
+	  "codigoEscolha": "grade_leve",
+	  "titulo": "Grade Leve",
+	  "fator": 1.0,
+	  "disciplinas": [
+		{"nome": "Linguagem de Prog. II", "nivel": "Fácil"},
+		{"nome": "ED Básicas II", "nivel": "Fácil"},
+		{"nome": "Redes de Computadores", "nivel": "Fácil"}
+	  ],
+	  "efeitos": {
+		"sanidade": 10,
+		"tempo": 15,
+		"indiceNotas": 5.0,
+		"dinheiro": 0.0
+	  }
+	},
+	{
+	  "codigoEscolha": "grade_media",
+	  "titulo": "Grade Equilibrada",
+	  "fator": 1.25,
+	  "disciplinas": [
+		{"nome": "Linguagem de Prog. II", "nivel": "Mediana"},
+		{"nome": "ED Básicas II", "nivel": "Mediana"},
+		{"nome": "Sistemas Operacionais", "nivel": "Mediana"},
+		{"nome": "Cálculo Dif. e Integral I", "nivel": "Mediana"}
+	  ],
+	  "efeitos": {
+		"sanidade": -5,
+		"tempo": 0,
+		"indiceNotas": 10.0,
+		"dinheiro": 0.0
+	  }
+	},
+	{
+	  "codigoEscolha": "grade_pesada",
+	  "titulo": "Grade Pesada",
+	  "fator": 1.5,
+	  "disciplinas": [
+		{"nome": "Linguagem de Prog. II", "nivel": "Difícil"},
+		{"nome": "ED Básicas II", "nivel": "Difícil"},
+		{"nome": "Sistemas Operacionais", "nivel": "Difícil"},
+		{"nome": "Cálculo Dif. e Integral I", "nivel": "Difícil"},
+		{"nome": "Fund. Matemáticos da Comp.", "nivel": "Difícil"},
+		{"nome": "Álgebra Linear p/ Comp.", "nivel": "Difícil"}
+	  ],
+	  "efeitos": {
+		"sanidade": -20,
+		"tempo": -15,
+		"indiceNotas": 20.0,
+		"dinheiro": 0.0
+	  }
+	}
   ]
 }

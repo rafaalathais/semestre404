@@ -1,0 +1,111 @@
+[gd_scene format=3 uid="uid://cujiqas4sicrl"]
+
+[ext_resource type="Script" uid="uid://cj8rk848mwdis" path="res://script/cartas.gd" id="1_w5yix"]
+[ext_resource type="Texture2D" uid="uid://cg7706re4ba2b" path="res://assets/card-sorte-azar/card.sorteazar-verso.png" id="2_jthhs"]
+[ext_resource type="Texture2D" uid="uid://crja0sp5y8qlh" path="res://assets/card-sorte-azar/card.sorteazar-frente.jpg" id="3_0xqr6"]
+[ext_resource type="Texture2D" uid="uid://bgrv8tcdw14ov" path="res://assets/cenarios/biblioteca.jpg" id="4_57v3e"]
+[ext_resource type="PackedScene" uid="uid://cydtgwp71hnvb" path="res://scenes/hud_atributosl.tscn" id="5_ows2g"]
+[ext_resource type="FontFile" uid="uid://cwtxcdranakno" path="res://assets/caixa de dialogo/PixelifySans-VariableFont_wght.ttf" id="6_75oih"]
+[ext_resource type="PackedScene" uid="uid://c0lrnk1w1u7ih" path="res://scenes/caixa_de_dialogo.tscn" id="7_esh1o"]
+
+[node name="CenasCartas" type="Control" unique_id=2110257221]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_w5yix")
+arquivo_cartas = "res://dialogos/cartas.json"
+proxima_cena = "uid://dvtgmku0yk2c6"
+verso = ExtResource("3_0xqr6")
+frente = ExtResource("2_jthhs")
+
+[node name="Fundo" type="TextureRect" parent="." unique_id=1444098689]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("4_57v3e")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="HudAtributos" parent="." unique_id=957700140 instance=ExtResource("5_ows2g")]
+layout_mode = 1
+
+[node name="Cartas" type="HBoxContainer" parent="." unique_id=86894945]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -120.0
+offset_bottom = -120.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 120
+alignment = 1
+
+[node name="Carta1" type="TextureButton" parent="Cartas" unique_id=478446947]
+custom_minimum_size = Vector2(400, 560)
+layout_mode = 2
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Texto" type="Label" parent="Cartas/Carta1" unique_id=1561557424]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 50.0
+offset_top = 277.0
+offset_right = -50.0
+offset_bottom = -523.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.41960785, 0.05882353, 0.101960786, 1)
+theme_override_fonts/font = ExtResource("6_75oih")
+theme_override_font_sizes/font_size = 38
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Carta2" type="TextureButton" parent="Cartas" unique_id=531614243]
+custom_minimum_size = Vector2(400, 560)
+layout_mode = 2
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Texto" type="Label" parent="Cartas/Carta2" unique_id=1784117303]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 50.0
+offset_top = 277.0
+offset_right = -50.0
+offset_bottom = -523.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.41960785, 0.05882353, 0.101960786, 1)
+theme_override_fonts/font = ExtResource("6_75oih")
+theme_override_font_sizes/font_size = 38
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="CaixaDialogo" parent="." unique_id=22595638 instance=ExtResource("7_esh1o")]
+layout_mode = 0
+anchors_preset = 0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 108.0
+offset_top = 542.0
+offset_right = 2292.0
+offset_bottom = 1186.0
+grow_horizontal = 1
+grow_vertical = 1

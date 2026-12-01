@@ -1,5 +1,6 @@
 package com.grupo.semestre404.dto;
 
+import java.util.List;
 /**
  * DTO (Data Transfer Object) para representar uma requisição de evento no jogo.
  * Contém informações sobre o evento, alterações nos atributos do jogador e a escolha feita pelo jogador.
@@ -22,10 +23,20 @@ public class EventoRequestDTO {
     private String deltaCodigoCapitulo; 
     private String dificuldadeGrade;
 
+    private java.util.List<String> cartasVistas;
+
     public EventoRequestDTO() { }
 
     public Long getSaveId() { 
         return saveId; 
+    }
+
+    public java.util.List<String> getCartasVistas() {
+        return cartasVistas;
+    }
+
+    public void setCartasVistas(java.util.List<String> cartasVistas) {
+        this.cartasVistas = cartasVistas;
     }
 
     public void setSaveId(Long saveId) { 

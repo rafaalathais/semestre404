@@ -35,6 +35,9 @@ var codigo_escolha: String = ""
 
 var periodo: int = 4
 
+# Cartas já vistas (não zera no reiniciar, para o ciclo continuar entre partidas)
+var cartas_vistas: Array = []
+
 func reiniciar() -> void:
 	sanidade = 70
 	tempo = 70
@@ -97,6 +100,9 @@ func enviar_jogada(tipo_evento: String, cod_capitulo: String, cod_evento: String
 		"deltaCodigoEscolha": opcao.get("codigoEscolha", ""),
 		"deltaCodigoCapitulo": cod_capitulo
 	}
+
+	if tipo_evento.to_upper() == "CARTA":
+		payload["cartasVistas"] = cartas_vistas.duplicate()
 
 	if tipo_evento.to_upper() == "GRADE":
 		var fator := float(opcao.get("fator", 1.0))
@@ -172,4 +178,3 @@ func _sincronizar_atributos_do_json(dados_save: Dictionary) -> void:
 		notas = float(attr.get("indiceNotas", notas))
 		dinheiro = float(attr.get("dinheiro", dinheiro))
 	atributos_atualizados.emit()
-
