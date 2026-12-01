@@ -1,25 +1,82 @@
 # Semestre 404
+**Semestre 404** é um jogo *single-player* nos gêneros **Visual Novel** e **Point-and-Click**, inspirado na dinâmica de o Jogo da Vida. Ambientado no curso de Bacharelado em Tecnologia da Informação (BTI) da UFRN, o jogador assume o papel de um estudante inicialmente 4º que precisa equilibrar quatro métricas fundamentais para qualquer estudante: **Sanidade, Tempo, Notas e Dinheiro**. O jogador escolhe grades curriculares, enfrenta imprevistos e toma decisões de carreira e vida acadêmica.
+
+<center><img src="frontend-godot/assets/cenarios/Cenários%20-%20semestre404/tela_inicial_1.png" width="500"/></center>
 
 ## Tecnologias
-* Godot 4 - interface gráfica, cenas, personagens, diálogos, animações, escolhas e áudio
-* Java + Spring Boot - API REST, regras de negócio, gerenciamento de usuários e progresso do jogo
-* JUnit 5 - testes unitários das classes e regras de negócio do backend Java
-* MySQL - armazenamento de usuários, personagens, escolhas e progresso
+* **Front-end (Jogo):** Godot Engine 4.7 (GDScript, renderizador *Compatibility* para suporte Web/Desktop).
+* **Back-end (API & Regras de Negócio):** Java 17+, Spring Boot (Spring Web, Spring Data JPA).
+* **Banco de Dados:** MySQL 8+.
+* **Testes unitários:** JUnit 5.
 
-Outras tecnologias:
-* JPA - mapeamento das classes Java para tabelas do MySQL
-* HTTP / JSON - comunicação entre Godot e Spring Boot
-* Git + GitHub - versionamento e colaboração do grupo
 
 ## Estrutura do repositório:
+```text
+semestre404/
+├── backend-spring/          # API REST, regras de domínio em POO, persistência e testes JUnit
+│   └── src/
+│       ├── main/java/com/grupo/semestre404/
+│       │   ├── controller/  # Endpoints REST (/save-jogo/login, /save-jogo/jogada)
+│       │   ├── dto/         # Objetos de transferência de dados (EventoRequestDTO)
+│       │   ├── exception/   # Exceções personalizadas (RegraJogoException)
+│       │   ├── model/       # Entidades JPA e modelo de domínio rico (SaveJogo, Jogador, JogadorAtributos, Efeito)
+│       │   ├── repository/  # Interfaces Spring Data JPA
+│       │   └── service/     # Regras de negócio, Factory, Conquistas e Finais
+│       └── test/            # Testes unitários com JUnit 5
+├── frontend-godot/          # Cenas (.tscn), scripts (.gd), roteiros (.json) e assets visuais
+└── docs/                    # Diagramas UML e documentação da arquitetura
+```
+## Arquitetura e Requisitos de POO
+### 1. Classes Abstratas e Herança
+* **`EventoEscolha` (`service/evento`):** Classe abstrata que define o contrato `executarEventoEscolha(SaveJogo save)` para processar qualquer decisão tomada pelo jogador no Godot.
+  * **Subclasses Concretas:** `EventoEscolhaCarta` (sorteio de eventos aleatórios de sorte/azar), `EventoEscolhaDialogo` (escolhas narrativas) e `EventoEscolhaGrade` (aplica multiplicadores de dificuldade conforme a grade curricular escolhida).
+* **`FinalJogador` (`service/finaljogo`):** Classe abstrata que encapsula `titulo` e `descricao` (`protected`) e define o método abstrato `verificarElegibilidade(JogadorAtributos attr)`.
+  * **Subclasses Concretas:** `FinalJogadorAcademico`, `FinalJogadorEmpreendedor`, `FinalJogadorBurnout` e `FinalJogadorJubilado`.
 
-model/ - representação dos elementos, classes que representam objetos e conceitos do jogo
-service/ - regras e funcionamento do jogo, classes responsáveis pelas operações e regras de negócio como atualizar atributos e processar dialogos
-repository/ - comunicação com o MySQL
-controller/ - comunicação com o frontend
-dto/ - transferencia de dados
-exception/ - tratamento de erros
-test/ - testes unitários
+### 4. Tratamento de Exceções e Testes Unitários
+* **Exceções:** A classe `RegraJogoException` trata violações de regras de negócio (como credenciais inválidas no login, save inexistente ou saldo insuficiente para cartas), sendo capturada no `SaveJogoController` para retornar respostas HTTP adequadas (`400` / `401`) ao Godot.
+* **Testes Unitários:** Implementados com **JUnit 5** em `src/test/java`, validando os limites de encapsulamento do `JogadorAtributos`, a criação de instâncias na Factory, o polimorfismo das conquistas/finais e o lançamento de exceções.
+
+### 5. Padrões de Projeto e Justificativas
+* **Factory (`EventoEscolhaFactory`):** Centraliza a criação das subclasses de `EventoEscolha` a partir do campo `tipoEvento` recebido no `EventoRequestDTO`. *Justificativa:* Evita condicionais espalhadas pelo `Service` e `Controller` e facilita a adição de novos tipos de eventos sem modificar o fluxo existente (Princípio Aberto/Fechado).
+* **Arquitetura em Camadas:** Separação entre apresentação (Godot), camada de entrada REST (`controller`), regras de negócio em Java puro (`service`) e persistência (`repository` / `model`), isolando a lógica de domínio da infraestrutura de banco de dados.
+
+## Como Executar o Projeto
+
+### Pré-requisitos
+* **Java JDK 17** 
+* **MySQL Server 8+** rodando localmente
+* **Godot Engine 4.7+**
+
+### 1. Configurar e Rodar o Back-end (Spring Boot)
+1. Certifique-se de que o serviço do MySQL está ativo na porta `3306`.
+2. Abra o arquivo `backend-spring/src/main/resources/application.properties` e configure o usuário e senha do seu MySQL local (o banco `semestre404` será criado automaticamente):
+   ```properties
+   spring.datasource.url=jdbc:mysql://localhost:3306/semestre404?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+   spring.datasource.username=root
+   spring.datasource.password=SUA_SENHA_MYSQL
+   spring.jpa.hibernate.ddl-auto=update
+   ```
+3. Pelo terminal, acesse a pasta `backend-spring` e inicie a aplicação:
+   ```bash
+   cd backend-spring
+   ./mvnw.cmd spring-boot:run -Dspring-boot.run.profiles=local
+   ```
+   *(A API estará disponível em `http://localhost:8080`)*.
+
+### 2. Executar os Testes Unitários (JUnit)
+Na pasta `backend-spring`, execute:
+```bash
+./mvnw test
+```
+
+### 3. Rodar o Front-end (Godot)
+1. Abra o **Godot Engine 4**, clique em **Importar** e selecione o arquivo `frontend-godot/project.godot`.
+2. Com o back-end rodando na porta `8080`, aperte **F5** no Godot para iniciar o jogo a partir da tela de login.
+
+
+
+
 
 ## Autores
 Este projeto foi desenvolvido por:
@@ -50,5 +107,3 @@ Este projeto foi desenvolvido por:
   </tr>
 </table>
 
-## Como compilar e rodar
-./mvnw.cmd spring-boot:run -Dspring-boot.run.profiles=local
