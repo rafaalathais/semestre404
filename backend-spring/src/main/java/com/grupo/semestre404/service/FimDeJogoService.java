@@ -14,7 +14,7 @@ import java.util.Optional;
 @Service
 public class FimDeJogoService {
 
-    /** Código da última cena no Godot. AJUSTAR para o nome exato usado no front. */
+    /* Código da última cena no Godot. AJUSTAR para o nome exato usado no front. */
     public static final String CAPITULO_ULTIMA_CENA = "ultimacena";
 
     private final FinalService finalService;
