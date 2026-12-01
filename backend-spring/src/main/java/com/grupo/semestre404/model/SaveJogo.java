@@ -29,7 +29,7 @@ public class SaveJogo {
 
     protected SaveJogo() {} // Obrigatório para o JPA
    
-    public SaveJogo(Jogador jogador, JogadorAtributos jogadorAtributos, String codigoEvento, String codigoEscolha) {
+    public SaveJogo(Jogador jogador) {
         this.jogador = jogador;
         this.jogadorAtributos = JogadorAtributos.inicial();
         this.codigoEvento = "dialogo_01";

@@ -51,5 +51,4 @@ Este projeto foi desenvolvido por:
 </table>
 
 ## Como compilar e rodar
-./mvnw.cmd spring-boot:run -Dspring-boot.ru
-n.profiles=local
+./mvnw.cmd spring-boot:run -Dspring-boot.run.profiles=local

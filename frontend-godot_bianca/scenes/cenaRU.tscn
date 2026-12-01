@@ -1,0 +1,151 @@
+[gd_scene format=3 uid="uid://dvtgmku0yk2c6"]
+
+[ext_resource type="Script" uid="uid://kkcydluue2ba" path="res://script/escolha.gd" id="1_6dyfi"]
+[ext_resource type="Texture2D" uid="uid://d1ttgxllxh2y1" path="res://assets/cenarios/Cenários - semestre404/RU/RU_lotado.padrao.jpg" id="2_pw3v4"]
+[ext_resource type="PackedScene" uid="uid://cydtgwp71hnvb" path="res://scenes/hud_atributosl.tscn" id="3_pl5qf"]
+[ext_resource type="Texture2D" uid="uid://0dr547pmahj7" path="res://assets/botoes/caixaopcao.png" id="4_hwq2c"]
+[ext_resource type="Texture2D" uid="uid://dtne4xrl0g6ju" path="res://assets/botoes/caixaopcao_selecionada.png" id="5_5mhu7"]
+[ext_resource type="Texture2D" uid="uid://ceimmmdt0ctjr" path="res://assets/botoes/caixaopcao_bloqueada.png" id="6_ip3wn"]
+[ext_resource type="FontFile" uid="uid://cwtxcdranakno" path="res://assets/caixa de dialogo/PixelifySans-VariableFont_wght.ttf" id="7_5ya6k"]
+[ext_resource type="PackedScene" uid="uid://c0lrnk1w1u7ih" path="res://scenes/caixa_de_dialogo.tscn" id="8_t0nl4"]
+[ext_resource type="PackedScene" uid="uid://behav8wjletkb" path="res://scenes/apresentador/apresentador.tscn" id="9_pl5qf"]
+[ext_resource type="Texture2D" uid="uid://b8gbyodq7qc8k" path="res://assets/personagens/personagem1/personagem.1.png" id="10_hwq2c"]
+
+[node name="cenaRU" type="Control" unique_id=2122632867]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_6dyfi")
+arquivo_escolha = "res://dialogos/cenaRU.json"
+
+[node name="Fundo" type="TextureRect" parent="." unique_id=1391628202]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 9.0
+offset_right = 9.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_pw3v4")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="HudAtributos" parent="." unique_id=957700140 instance=ExtResource("3_pl5qf")]
+visible = false
+layout_mode = 1
+offset_left = 20.0
+offset_top = 20.0
+offset_right = -1600.0
+offset_bottom = -745.0
+
+[node name="Opcoes" type="VBoxContainer" parent="." unique_id=272766599]
+layout_mode = 0
+offset_left = 520.0
+offset_top = 70.0
+offset_right = 560.0
+offset_bottom = 110.0
+theme_override_constants/separation = 15
+
+[node name="Opcao1" type="TextureButton" parent="Opcoes" unique_id=1815068539]
+custom_minimum_size = Vector2(880, 150)
+layout_mode = 2
+texture_normal = ExtResource("4_hwq2c")
+texture_pressed = ExtResource("5_5mhu7")
+texture_hover = ExtResource("5_5mhu7")
+texture_disabled = ExtResource("6_ip3wn")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Texto" type="Label" parent="Opcoes/Opcao1" unique_id=1160010647]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 73.0
+offset_top = 23.0
+offset_right = -66.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.41960785, 0.05882353, 0.101960786, 1)
+theme_override_fonts/font = ExtResource("7_5ya6k")
+theme_override_font_sizes/font_size = 30
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Opcao2" type="TextureButton" parent="Opcoes" unique_id=122379985]
+custom_minimum_size = Vector2(880, 150)
+layout_mode = 2
+texture_normal = ExtResource("4_hwq2c")
+texture_pressed = ExtResource("5_5mhu7")
+texture_hover = ExtResource("5_5mhu7")
+texture_disabled = ExtResource("6_ip3wn")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Texto" type="Label" parent="Opcoes/Opcao2" unique_id=1340046690]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 73.0
+offset_top = 23.0
+offset_right = -66.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.41960785, 0.05882353, 0.101960786, 1)
+theme_override_fonts/font = ExtResource("7_5ya6k")
+theme_override_font_sizes/font_size = 30
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Opcao3" type="TextureButton" parent="Opcoes" unique_id=1556514411]
+custom_minimum_size = Vector2(880, 150)
+layout_mode = 2
+texture_normal = ExtResource("4_hwq2c")
+texture_pressed = ExtResource("5_5mhu7")
+texture_hover = ExtResource("5_5mhu7")
+texture_disabled = ExtResource("6_ip3wn")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Texto" type="Label" parent="Opcoes/Opcao3" unique_id=1052895225]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 73.0
+offset_top = 23.0
+offset_right = -66.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.41960785, 0.05882353, 0.101960786, 1)
+theme_override_fonts/font = ExtResource("7_5ya6k")
+theme_override_font_sizes/font_size = 30
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="CaixaDialogo" parent="." unique_id=22595638 instance=ExtResource("8_t0nl4")]
+layout_mode = 1
+offset_left = 87.0
+offset_top = -549.0
+offset_right = 339.0
+offset_bottom = 175.0
+
+[node name="Personagem" parent="." unique_id=475265363 instance=ExtResource("9_pl5qf")]
+layout_mode = 0
+offset_left = 1195.0
+offset_top = 85.0
+offset_right = 2449.0
+offset_bottom = 1339.0
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("10_hwq2c")

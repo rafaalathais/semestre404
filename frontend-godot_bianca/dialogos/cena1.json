@@ -1,24 +1,9 @@
 {
-  "ao_finalizar": "res://scenes/semestre1.tscn",
-  "dialogo_01": {
-	"tipo": "DIALOGO",
-	"character": "Prof. Antonio",
-	"sprite": "res://assets/personagens/apresentador/reitor_feliz.png",
-	"text": "Olá, sou Prof. Antônio, sou seu orientador. Quatro períodos se passaram. O semestre começou. O calor de Natal aperta, a fila do RU cresce e o prazo do trabalho já está na sua porta.",
-	"next": "dialogo_02"
-  },
-  "dialogo_02": {
-	"tipo": "DIALOGO",
-	"character": "Prof. Antonio",
-	"sprite": "res://assets/personagens/apresentador/reitor_feliz.png",
-	"text": "Cada decisão vai mexer com sua sanidade, suas notas, seu tempo e seu dinheiro. Do 4º até o 8º período, só uma coisa é certa:",
-	"next": "dialogo_03"
-  },
-  "dialogo_03": {
-	"tipo": "DIALOGO",
-	"character": "Prof. Antonio",
-	"sprite": "res://assets/personagens/apresentador/reitor_feliz.png",
-	"text": "ninguém sai da faculdade igual entrou. Bem-vindo(a) de volta à UFRN!",
-	"next": "fim"
-  }
+	"falas": [
+		{"nome": "Prof. Antonio", "texto": "Olá, sou Prof. Antônio, sou seu orientador aqui do BTI. O semestre começou. O calor de Natal aperta, a fila do RU cresce e o prazo do trabalho já está na sua porta.", "sprite": "res://assets/personagens/apresentador/reitor_feliz.png"},
+		{"nome": "Prof. Antonio", "texto": "Cada decisão vai mexer com sua sanidade, suas notas, seu tempo e seu dinheiro. Do 4º até o 8º período, só uma coisa é certa:", "sprite": "res://assets/personagens/apresentador/reitor_feliz.png", "mostrar_hud": true},
+		{"nome": "Prof. Antonio", "texto": "ninguém sai da faculdade igual entrou.", "sprite": "res://assets/personagens/apresentador/reitor_feliz.png"},
+		{"nome": "Prof. Antonio", "texto": "Mas fique de olho: se qualquer um desses quatro chegar ao limite, o semestre pode acabar de forma bem diferente do que você imagina.", "sprite": "res://assets/personagens/apresentador/reitor_feliz.png"},
+		{"nome": "Prof. Antonio", "texto": "Bem-vindo(a) de volta à UFRN. Vamos ver como está a sua grade?", "sprite": "res://assets/personagens/apresentador/reitor_feliz.png"}
+	]
 }

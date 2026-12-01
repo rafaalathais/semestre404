@@ -11,10 +11,7 @@ public class EventoEscolhaGrade extends EventoEscolha {
 
     @Override 
     public void executarEventoEscolha(SaveJogo save) {
-        // Aplica os efeitos do evento ao jogador
-        Efeito efeitoIntensificado = criarEfeitoDoDTO().MULTIPLICAR(1.2);
-        save.getAtributos().aplicar(efeitoIntensificado);
-
+        Efeito efeitoIntensificado = efeitoDoDto().multiplicar(1.2);
         save.getAtributos().aplicar(efeitoIntensificado);
     }
 }

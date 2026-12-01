@@ -3,7 +3,6 @@
 [ext_resource type="Texture2D" uid="uid://bmxoqvc50nmbg" path="res://assets/caixa de dialogo/caixa_dialogo.png" id="1_4hwc8"]
 [ext_resource type="FontFile" uid="uid://cwtxcdranakno" path="res://assets/caixa de dialogo/PixelifySans-VariableFont_wght.ttf" id="2_8f0q8"]
 [ext_resource type="Script" uid="uid://b2mi7mvt4nvtq" path="res://script/caixa_de_dialogo.gd" id="2_rxkcb"]
-[ext_resource type="Texture2D" uid="uid://cgcuu75sjmcue" path="res://assets/caixa de dialogo/barra_status.png" id="4_0pput"]
 
 [node name="CaixaDialogo" type="TextureRect" unique_id=22595638]
 z_index = 1
@@ -62,39 +61,3 @@ offset_bottom = 185.74998
 theme_override_colors/font_color = Color(0.99607843, 0.9882353, 0.75686276, 1)
 theme_override_fonts/font = ExtResource("2_8f0q8")
 theme_override_font_sizes/font_size = 50
-
-[node name="TextureRect" type="TextureRect" parent="." unique_id=1808066471]
-modulate = Color(0.9529412, 1, 1, 1)
-layout_mode = 0
-offset_left = -82.49999
-offset_top = -597.49994
-offset_right = 323.7499
-offset_bottom = -191.25003
-texture = ExtResource("4_0pput")
-expand_mode = 2
-
-[node name="BarraStatus" type="VBoxContainer" parent="TextureRect" unique_id=82008835]
-layout_mode = 0
-offset_left = 8.749981
-offset_top = 32.49996
-offset_right = 394.99994
-offset_bottom = 377.4999
-
-[node name="LabelDinheiro" type="Label" parent="TextureRect/BarraStatus" unique_id=805977288]
-layout_mode = 2
-
-[node name="LabelTempo" type="Label" parent="TextureRect/BarraStatus" unique_id=1210979331]
-layout_mode = 2
-
-[node name="LabelSanidade" type="Label" parent="TextureRect/BarraStatus" unique_id=349738278]
-layout_mode = 2
-
-[node name="LabelNotas" type="Label" parent="TextureRect/BarraStatus" unique_id=1448178578]
-layout_mode = 2
-
-[node name="Escolhas" type="VBoxContainer" parent="." unique_id=1022922255]
-layout_mode = 0
-offset_left = 477.49997
-offset_top = 381.24997
-offset_right = 1743.7499
-offset_bottom = 572.5

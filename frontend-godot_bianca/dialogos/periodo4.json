@@ -1,0 +1,32 @@
+{
+  "codigoEvento": "evento_estagio_p4",
+  "tipoEvento": "DIALOGO",
+  "falas": [
+	{
+	  "nome": "Narrador",
+	  "texto": "Todos os seus amigos já estão fazendo estágio. O grupo da turma só fala em vaga, currículo e experiência. E você?",
+	  "opcoes": [
+		{
+		  "codigoEscolha": "aceitar_estagio",
+		  "texto": "Aceitar o estágio",
+		  "consequencia": "Você assinou o termo. O primeiro salário já tem dono: boletos.",
+		  "efeitos": {"sanidade": -10, "notas": -5, "tempo": -20, "dinheiro": 30},
+		  "flag": "estagio"
+		},
+		{
+		  "codigoEscolha": "focar_estudos",
+		  "texto": "Focar nos estudos",
+		 "consequencia": "Enquanto todos postam foto de crachá, você domina a matéria. Zero likes, muito conhecimento.",
+		 "efeitos": {"sanidade": 5, "notas": 10, "tempo": -5, "dinheiro": 0}
+		},
+		{
+			"codigoEscolha": "montar_startup",
+			"texto": "Montar uma startup com colegas",
+			"consequencia": "Vocês criaram um grupo, um logo e uma dívida de pizza. Nasceu uma empresa.",
+			"efeitos": {"sanidade": -5, "notas": 0, "tempo": -15, "dinheiro": -20},
+			"flag": "startup"
+		}
+	  ]
+	}
+  ]
+}
