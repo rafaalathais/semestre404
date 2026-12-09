@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://baiasln364iqi"]
+
+[ext_resource type="Texture2D" uid="uid://ckdp6yetmtrrq" path="res://assets/botoes/botaoConfig.png" id="1_5evqr"]
+[ext_resource type="Script" uid="uid://b586m2hu715k8" path="res://script/configuracoes.gd" id="1_q5tls"]
+[ext_resource type="Texture2D" uid="uid://dso58y3guoa28" path="res://assets/botoes/botaoConfig_pressionado.png" id="2_sharw"]
+[ext_resource type="Texture2D" uid="uid://denprymnwb480" path="res://assets/botoes/botaoSair.png" id="4_pvtqh"]
+[ext_resource type="Texture2D" uid="uid://bwgtqplljtvpx" path="res://assets/botoes/botaoSair_pressionado.png" id="5_b6eqh"]
+[ext_resource type="Texture2D" uid="uid://celg3ak30hqk3" path="res://assets/botoes/BtnMenu.png" id="6_0onn3"]
+[ext_resource type="Texture2D" uid="uid://dljrfm2vmv7dg" path="res://assets/botoes/BtnMenu_hover.png" id="7_7ymhq"]
+[ext_resource type="Texture2D" uid="uid://cpj0184kdpfj0" path="res://assets/botoes/BtnContinuar.png" id="8_eo41l"]
+[ext_resource type="Texture2D" uid="uid://b8nbkkdvjxh0m" path="res://assets/botoes/BtnContinuar_hover.png" id="9_jxdcr"]
+
+[node name="Control" type="CanvasLayer" unique_id=1207787098]
+script = ExtResource("1_q5tls")
+
+[node name="BtnConfig" type="TextureButton" parent="." unique_id=805666121]
+offset_left = 1608.9999
+offset_top = -2.0
+offset_right = 3779.0
+offset_bottom = 723.0
+scale = Vector2(0.14259306, 0.15986665)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 1
+texture_normal = ExtResource("1_5evqr")
+texture_hover = ExtResource("2_sharw")
+
+[node name="PainelConfig" type="ColorRect" parent="." unique_id=1637105571]
+offset_left = -2.0
+offset_top = -2.0
+offset_right = 1417.0
+offset_bottom = 867.0
+scale = Vector2(1.3545147, 1.2452992)
+color = Color(0.3647059, 0.07450981, 0.14117648, 0.8156863)
+
+[node name="BtnSair" type="TextureButton" parent="PainelConfig" unique_id=607089975]
+layout_mode = 0
+offset_left = 464.0
+offset_top = 529.0
+offset_right = 2634.0
+offset_bottom = 1254.0
+scale = Vector2(0.22259696, 0.30236202)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("4_pvtqh")
+texture_hover = ExtResource("5_b6eqh")
+
+[node name="BtnMenu" type="TextureButton" parent="PainelConfig" unique_id=1866112200]
+layout_mode = 0
+offset_left = 400.0
+offset_top = 146.00003
+offset_right = 2570.0
+offset_bottom = 871.0
+scale = Vector2(0.27889845, 0.26083365)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("6_0onn3")
+texture_hover = ExtResource("7_7ymhq")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="BtnContinuar" type="TextureButton" parent="PainelConfig" unique_id=53046627]
+layout_mode = 0
+offset_left = 389.0
+offset_top = 332.0
+offset_right = 2559.0
+offset_bottom = 1057.0
+scale = Vector2(0.29248804, 0.2865905)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("8_eo41l")
+texture_hover = ExtResource("9_jxdcr")
+ignore_texture_size = true
+stretch_mode = 0
+
+[connection signal="pressed" from="BtnConfig" to="." method="_on_btn_config_pressed"]
+[connection signal="pressed" from="PainelConfig/BtnSair" to="." method="_on_btn_sair_pressed"]
+[connection signal="pressed" from="PainelConfig/BtnMenu" to="." method="_on_btn_menu_pressed"]
+[connection signal="pressed" from="PainelConfig/BtnContinuar" to="." method="_on_btn_continuar_pressed"]

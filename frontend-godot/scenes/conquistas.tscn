@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://dxgm0mma8awfn"]
+
+[ext_resource type="Script" uid="uid://c813fs4hnaf10" path="res://script/conquistas.gd" id="1_qbjua"]
+[ext_resource type="Texture2D" uid="uid://b8adnqcjag2sv" path="res://assets/cenarios/imdporfora.png" id="2_saqxf"]
+[ext_resource type="Texture2D" uid="uid://ccbse7ob1nwv3" path="res://assets/caixa de dialogo/conquistamentesa.png" id="3_qbjua"]
+[ext_resource type="Texture2D" uid="uid://bx6wos38epdsc" path="res://assets/caixa de dialogo/conquistamilionario.png" id="4_ab4xd"]
+[ext_resource type="Texture2D" uid="uid://0dr547pmahj7" path="res://assets/botoes/caixaopcao.png" id="5_2b5so"]
+[ext_resource type="Texture2D" uid="uid://dtne4xrl0g6ju" path="res://assets/botoes/caixaopcao_selecionada.png" id="6_q4aey"]
+[ext_resource type="FontFile" uid="uid://cwtxcdranakno" path="res://assets/caixa de dialogo/PixelifySans-VariableFont_wght.ttf" id="7_aflys"]
+
+[node name="Conquistas" type="Control" unique_id=1571338507]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_qbjua")
+
+[node name="Fundo" type="TextureRect" parent="." unique_id=1845415843]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_saqxf")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Cartas" type="HBoxContainer" parent="." unique_id=1212244601]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 100
+alignment = 1
+
+[node name="CartaMenteSa" type="TextureRect" parent="Cartas" unique_id=120005790]
+custom_minimum_size = Vector2(760, 540)
+layout_mode = 2
+texture = ExtResource("3_qbjua")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CartaMilionario" type="TextureRect" parent="Cartas" unique_id=836463440]
+custom_minimum_size = Vector2(760, 540)
+layout_mode = 2
+texture = ExtResource("4_ab4xd")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BotaoMenu" type="TextureButton" parent="." unique_id=1644062514]
+custom_minimum_size = Vector2(500, 100)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -40.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+texture_normal = ExtResource("5_2b5so")
+texture_pressed = ExtResource("6_q4aey")
+texture_hover = ExtResource("6_q4aey")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Texto" type="Label" parent="BotaoMenu" unique_id=2140116005]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.41960785, 0.05882353, 0.101960786, 1)
+theme_override_fonts/font = ExtResource("7_aflys")
+theme_override_font_sizes/font_size = 40
+text = "Voltar ao menu"
+horizontal_alignment = 1
+vertical_alignment = 1

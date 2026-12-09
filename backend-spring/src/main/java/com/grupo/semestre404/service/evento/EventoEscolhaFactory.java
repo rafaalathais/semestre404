@@ -16,6 +16,8 @@ public class EventoEscolhaFactory {
             return new EventoEscolhaGrade(dto);
         } else if ("CARTA".equalsIgnoreCase(tipo)) {
             return new EventoEscolhaCarta(dto);
+        } else if ("DIALOGO".equalsIgnoreCase(tipo)) {
+            return new EventoEscolhaDialogo(dto);
         } else {
             throw new IllegalArgumentException("Tipo inválido: " + tipo);
         }      

@@ -5,7 +5,6 @@
 	{
 	  "nome": "Colega de Turma",
 	  "texto": "Finalmente, podemos ir almoçar! Estava pensonado nisso desde o M12. A fila do RU está enorme hoje! O que vamos fazer?",
-	  "sprite": "res://assets/personagens/personagem2/personagem2.padrao.png",
 	  "opcoes": [
 		{
 		  "codigoEscolha": "encarar_fila_ru",

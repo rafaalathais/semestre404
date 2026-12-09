@@ -3,7 +3,8 @@ extends Control
 @export_file("*.json") var arquivo_escolha: String
 @export_file("*.tscn") var proxima_cena: String
 
-const CENA_MENU := "res://menu_principal.tscn"
+const CENA_MENU := "res://scenes/menu_principal.tscn"
+const CENA_FINAL := "res://scenes/final.tscn"
 var dados_evento: Dictionary = {}
 
 enum Estado { SITUACAO, ESCOLHENDO, CONSEQUENCIA }
@@ -90,9 +91,9 @@ func _input(event: InputEvent) -> void:
 func _on_opcao(op: Dictionary) -> void:
 	if estado != Estado.ESCOLHENDO:
 		return
-	# Chama o envio para o Spring Boot (que já atualiza os atributos locais e a HUD!)
+ # Chama o envio para o Spring Boot (que já atualiza os atributos locais e a HUD!)
 	_ao_confirmar_escolha(op)
-	
+
 	if op.has("flag"):
 		Jogo.set(op["flag"], true)
 	opcoes.visible = false
@@ -101,8 +102,10 @@ func _on_opcao(op: Dictionary) -> void:
 
 
 func avancar() -> void:
+	# Final brusco: algum atributo chegou no limite mínimo
 	if Jogo.atingiu_limite_minimo():
-		push_warning("Final brusco: cena de final ainda não existe.")
+		get_tree().change_scene_to_file(CENA_FINAL)
+		return
 	if proxima_cena != "":
 		get_tree().change_scene_to_file(proxima_cena)
 	else:
@@ -110,5 +113,5 @@ func avancar() -> void:
 
 func _ao_confirmar_escolha(opcao_selecionada: Dictionary) -> void:
 	var tipo: String = dados_evento.get("tipoEvento", "DIALOGO")
-	var cod_evento: String = dados_evento.get("codigoEvento", "evento_sem_codigo")
-	Jogo.enviar_jogada(tipo, "periodo_" + str(Jogo.periodo), cod_evento, opcao_selecionada)
+	var cod_evento: String = dados.get("codigoEvento", dados_evento.get("codigoEvento", "evento_sem_codigo"))
+	Jogo.enviar_jogada(tipo, cod_evento, opcao_selecionada)

@@ -5,10 +5,16 @@
 
 ## Tecnologias
 * **Front-end (Jogo):** Godot Engine 4.7 (GDScript, renderizador *Compatibility* para suporte Web/Desktop).
-* **Back-end (API & Regras de Negócio):** Java 17+, Spring Boot (Spring Web, Spring Data JPA).
+* **Back-end (API & Regras de Negócio):** Java e Spring Boot (Spring Web, Spring Data JPA).
 * **Banco de Dados:** MySQL 8+.
 * **Testes unitários:** JUnit 5.
 
+## Versão do Java
+```
+java 26.0.2.1 2026-08-18
+Java(TM) SE Runtime Environment (build 26.0.2.1+1-7)
+Java HotSpot(TM) 64-Bit Server VM (build 26.0.2.1+1-7, mixed mode, sharing)
+```
 
 ## Estrutura do repositório:
 ```text
@@ -34,13 +40,16 @@ semestre404/
   * **Subclasses Concretas:** `FinalJogadorAcademico`, `FinalJogadorEmpreendedor`, `FinalJogadorBurnout` e `FinalJogadorJubilado`. 
 
 ### 2. Interface 
+* **`Conquista`**: Interface que define os contratos `foiAlcancada` e `getTitulo` para processar se uma conquista foi alcançada e retornar seu respectivo título.
+  * **Subclasses Concretas:** `ConquistaMenteSa` e `ConquistaMilionario`
 
 ### 3. Tratamento de Exceções e Testes Unitários
-* **Exceções:** A classe `RegraJogoException` trata violações de regras de negócio (como credenciais inválidas no login, save inexistente ou saldo insuficiente para cartas), sendo capturada no `SaveJogoController` para retornar respostas HTTP adequadas (`400` / `401`) ao Godot.
+* **Exceções:** A classe `RegraJogoException` trata violações de regras de negócio (como credenciais inválidas no login, save inexistente ou saldo insuficiente para cartas), sendo capturada no `SaveJogoController` para retornar respostas HTTP adequadas ao Godot.
 * **Testes Unitários:** Implementados com **JUnit 5** em `src/test/java`, validando os limites de encapsulamento do `JogadorAtributos`, a criação de instâncias na Factory, o polimorfismo das conquistas/finais e o lançamento de exceções.
 
 ### 4. Padrões de Projeto e Justificativas
-* **Factory (`EventoEscolhaFactory`):** Centraliza a criação das subclasses de `EventoEscolha` a partir do campo `tipoEvento` recebido no `EventoRequestDTO`. *Justificativa:* Evita condicionais espalhadas pelo `Service` e `Controller` e facilita a adição de novos tipos de eventos sem modificar o fluxo existente (Princípio Aberto/Fechado).
+* **Factory (`EventoEscolhaFactory`):** Centraliza a criação das subclasses de `EventoEscolha` a partir do campo `tipoEvento` recebido no `EventoRequestDTO`. *Justificativa:* Evita condicionais espalhadas pelo `Service` e `Controller` e facilita a adição de novos tipos de eventos sem modificar o fluxo existente.
+
 * **Arquitetura em Camadas:** Separação entre apresentação (Godot), camada de entrada REST (`controller`), regras de negócio em Java puro (`service`) e persistência (`repository` / `model`), isolando a lógica de domínio da infraestrutura de banco de dados.
 
 ### 5. Documentação e Diagrmas UML
@@ -66,7 +75,7 @@ semestre404/
 3. Pelo terminal, acesse a pasta `backend-spring` e inicie a aplicação:
    ```bash
    cd backend-spring
-   ./mvnw.cmd spring-boot:run -Dspring-boot.run.profiles=local
+   ./mvnw.cmd spring-boot:run 
    ```
    *(A API estará disponível em `http://localhost:8080`)*.
 
@@ -78,7 +87,7 @@ Na pasta `backend-spring`, execute:
 
 ### Rodar o Front-end (Godot)
 1. Abra o **Godot Engine 4**, clique em **Importar** e selecione o arquivo `frontend-godot/project.godot`.
-2. Com o back-end rodando na porta `8080`, aperte **F5** no Godot para iniciar o jogo a partir da tela de login.
+2. Com o back-end rodando na porta `8080`, aperte **F5** no Godot para iniciar o jogo a partir da tela de login ou clique no play presente no canto superir direito.
 
 
 ## Autores

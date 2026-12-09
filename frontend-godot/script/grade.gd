@@ -91,6 +91,5 @@ func _on_escolheu(g: Dictionary) -> void:
 	# Troca 'opcao_selecionada' por 'g' (que é o dicionário da grade clicada!)
 	Jogo.enviar_jogada(
 		dados_grade.get("tipoEvento", "GRADE"),
-		"grade_" + str(Jogo.periodo),
-		dados_grade.get("codigoEvento", "grade_periodo_4"),g)
+		dados_grade.get("codigoEvento"),g)
 	get_tree().change_scene_to_file(proxima_cena)

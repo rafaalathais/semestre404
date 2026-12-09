@@ -44,4 +44,13 @@ public class SaveJogoController {
             return ResponseEntity.badRequest().body(e.getMessage());
         }
     }
+
+    @PostMapping("/{id}/finalizar")
+    public ResponseEntity<?> finalizarPartida(@PathVariable Long id, @RequestParam(defaultValue = "true") boolean ultimaCena) {
+        try {
+            return ResponseEntity.ok(saveJogoService.finalizarPartida(id, ultimaCena));
+        } catch (RegraJogoException e) {
+            return ResponseEntity.badRequest().body(e.getMessage());
+        }
+    }
 }
