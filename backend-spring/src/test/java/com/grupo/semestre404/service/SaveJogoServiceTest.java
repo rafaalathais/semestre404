@@ -41,12 +41,13 @@ class SaveJogoServiceTest {
 
     private EventoEscolhaFactory eventoEscolhaFactory;
     private SaveJogoService saveJogoService;
+    private FimDeJogoService fimDeJogoService;
 
     @BeforeEach
     void setUp() {
         // usa a Factory real para testar o polimorfismo junto com o Service
         eventoEscolhaFactory = new EventoEscolhaFactory();
-        saveJogoService = new SaveJogoService(saveJogoRepository, jogadorRepository, eventoEscolhaFactory);
+        saveJogoService = new SaveJogoService(saveJogoRepository, jogadorRepository, eventoEscolhaFactory, fimDeJogoService);
     }
 
     @Test
@@ -99,7 +100,6 @@ class SaveJogoServiceTest {
         dto.setDeltaTempo(-5);
         dto.setDeltaNotas(15.0);
         dto.setDeltaDinheiro(0.0);
-        dto.setDeltaCodigoCapitulo("periodo_4");
         dto.setDeltaCodigoEvento("evento_ru");
         dto.setDeltaCodigoEscolha("estudar_biblioteca");
 
@@ -111,8 +111,7 @@ class SaveJogoServiceTest {
         assertEquals(58, saveAtualizado.getAtributos().getSanidade());
         assertEquals(64, saveAtualizado.getAtributos().getTempo());
         assertEquals(68.0, saveAtualizado.getAtributos().getIndiceNotas(), 0.01);
-        assertEquals("periodo_4", saveAtualizado.getCapituloAtual());
-        assertEquals("evento_ru", saveAtualizado.getDialogoAtual());
+        assertEquals("evento_ru", saveAtualizado.getEventoAtual());
         assertEquals("estudar_biblioteca", saveAtualizado.getCodigoEscolha());
     }
 

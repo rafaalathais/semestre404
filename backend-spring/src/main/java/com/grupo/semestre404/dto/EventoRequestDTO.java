@@ -19,7 +19,6 @@ public class EventoRequestDTO {
     // Escolha feita pelo jogador
     private String deltaCodigoEvento; 
     private String deltaCodigoEscolha; 
-    private String deltaCodigoCapitulo; 
 
     public EventoRequestDTO() { }
 
@@ -80,13 +79,5 @@ public class EventoRequestDTO {
     }
     public void setDeltaCodigoEscolha(String v) { 
         this.deltaCodigoEscolha = v; 
-    }
-    
-    public String getDeltaCodigoCapitulo() { 
-        return deltaCodigoCapitulo; 
-    }
-    
-    public void setDeltaCodigoCapitulo(String v) { 
-        this.deltaCodigoCapitulo = v;
     }
 }

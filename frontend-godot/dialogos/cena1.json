@@ -1,4 +1,6 @@
 {
+	"codigoEvento": "cena_01",
+	"tipoEvento": "DIALOGO",
 	"falas": [
 		{"nome": "Prof. Antonio", "texto": "Olá, sou Prof. Antônio, sou seu orientador aqui do BTI. O semestre começou. O calor de Natal aperta, a fila do RU cresce e o prazo do trabalho já está na sua porta.", "sprite": "res://assets/personagens/apresentador/reitor_feliz.png"},
 		{"nome": "Prof. Antonio", "texto": "Cada decisão vai mexer com sua sanidade, suas notas, seu tempo e seu dinheiro. Do 4º até o 8º período, só uma coisa é certa:", "sprite": "res://assets/personagens/apresentador/reitor_feliz.png", "mostrar_hud": true},

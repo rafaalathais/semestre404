@@ -44,7 +44,7 @@ public class FimDeJogoService {
 
     /** Atalho: true se o save está na última cena. */
     public boolean estaNaUltimaCena(SaveJogo save) {
-        return CAPITULO_ULTIMA_CENA.equals(save.getCapituloAtual());
+        return CAPITULO_ULTIMA_CENA.equals(save.getEventoAtual());
     }
 
     private FimDeJogoDTO montar(SaveJogo save, FinalJogador fim, boolean brusco) {

@@ -24,6 +24,8 @@ func _ready() -> void:
 		$HudAtributos.atualizar(Jogo.sanidade, Jogo.notas, Jogo.tempo, Jogo.dinheiro)
 
 	fim = FinalLogic.calcular_final(_atributos())
+	Jogo.registrar_fim_no_backend(not fim["brusco"]) # Grava titulo_final_alcancado no MySQL!
+
 
 	# Fundo do final (o "Formado comum" mantém o fundo que já está na cena)
 	var caminho: String = FUNDOS.get(fim["titulo"], "")

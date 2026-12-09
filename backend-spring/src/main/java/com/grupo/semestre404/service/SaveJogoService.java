@@ -23,15 +23,17 @@ public class SaveJogoService {
     private final SaveJogoRepository saveJogoRepository;
     private final JogadorRepository jogadorRepository;
     private final EventoEscolhaFactory eventoEscolhaFactory;
+    private final FimDeJogoService fimDeJogoService;
 
     @Autowired
     public SaveJogoService(
             SaveJogoRepository saveJogoRepository,
             JogadorRepository jogadorRepository,
-            EventoEscolhaFactory eventoEscolhaFactory) {
+            EventoEscolhaFactory eventoEscolhaFactory, FimDeJogoService fimDeJogoService) {
         this.saveJogoRepository = saveJogoRepository;
         this.jogadorRepository = jogadorRepository;
         this.eventoEscolhaFactory = eventoEscolhaFactory;
+        this.fimDeJogoService = fimDeJogoService;
     }
 
     /**
@@ -82,17 +84,28 @@ public class SaveJogoService {
             throw new RegraJogoException(e.getMessage());
         }
 
-        if (dto.getDeltaCodigoCapitulo() != null && !dto.getDeltaCodigoCapitulo().isBlank()) {
-            save.setCapituloAtual(dto.getDeltaCodigoCapitulo());
-        }
+
         // Na carta sorteada, o próprio EventoEscolhaCarta já preencheu o codigoEscolha no save!
         if (!"CARTA".equalsIgnoreCase(dto.getTipoEvento()) && dto.getDeltaCodigoEscolha() != null) {
             save.setCodigoEscolha(dto.getDeltaCodigoEscolha());
         }
         if (dto.getDeltaCodigoEvento() != null && !dto.getDeltaCodigoEvento().isBlank()) {
-            save.setDialogoAtual(dto.getDeltaCodigoEvento());
+            save.setEventoAtual(dto.getDeltaCodigoEvento());
         }
 
         return saveJogoRepository.save(save);
     }
+
+
+    public SaveJogo finalizarPartida(Long saveId, boolean ultimaCenaConcluida) throws RegraJogoException {
+        SaveJogo save = saveJogoRepository.findById(saveId)
+                .orElseThrow(() -> new RegraJogoException("Save não encontrado!"));
+
+        // Avalia polimorficamente os finais (bruscos ou normais) e as conquistas, preenchendo save.definirFinal(...)
+        fimDeJogoService.verificarFimDeJogo(save, ultimaCenaConcluida);
+
+        return saveJogoRepository.save(save); // Salva tituloFinalAlcancado no MySQL!
+    }
+
+
 }

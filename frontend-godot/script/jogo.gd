@@ -7,7 +7,7 @@ signal login_concluido(sucesso: bool, mensagem: String)
 const API_URL := "http://localhost:8080/save-jogo"
 
 var save_id: int = -1
-var capitulo_atual: String = "periodo_4"
+var evento_atual: String = "cena_01"
 
 const SANIDADE_MIN := 0
 const SANIDADE_MAX := 100
@@ -64,7 +64,8 @@ func realizar_login(username: String, senha: String) -> void:
 		if code == 200:
 			var dados = JSON.parse_string(body.get_string_from_utf8())
 			save_id = dados.get("id", -1)
-			capitulo_atual = dados.get("capituloAtual", "periodo_4")
+			# Lê "eventoAtual" (que retorna o codigoEvento salvo no SaveJogo.java)
+			evento_atual = dados.get("eventoAtual", "cena_01")
 			_sincronizar_atributos_do_json(dados)
 			login_concluido.emit(true, "")
 		else:
@@ -75,9 +76,9 @@ func realizar_login(username: String, senha: String) -> void:
 	var payload := {"username": username, "senha": senha}
 	http.request(API_URL + "/login", ["Content-Type: application/json"], HTTPClient.METHOD_POST, JSON.stringify(payload))
 
-func enviar_jogada(tipo_evento: String, cod_capitulo: String, cod_evento: String, opcao: Dictionary) -> void:
+func enviar_jogada(tipo_evento: String, cod_evento: String, opcao: Dictionary) -> void:
 	var efeitos: Dictionary = opcao.get("efeitos", {})
-	capitulo_atual = cod_capitulo
+	evento_atual = cod_evento
 
 	# 1. Atualização otimista local (a HUD responde imediatamente sem esperar a rede)
 	sanidade = clamp(sanidade + int(efeitos.get("sanidade", 0)), 0, 100)
@@ -111,9 +112,8 @@ func enviar_jogada(tipo_evento: String, cod_capitulo: String, cod_evento: String
 		"deltaTempo": int(efeitos.get("tempo", 0)),
 		"deltaIndiceNotas": float(efeitos.get("indiceNotas", 0.0)),
 		"deltaDinheiro": float(efeitos.get("dinheiro", 0.0)),
-		"codigoEvento": cod_evento,
-		"codigoEscolha": opcao.get("codigoEscolha", ""),
-		"codigoCapitulo": cod_capitulo
+		"deltaCodigoEvento": cod_evento,
+		"deltaCodigoEscolha": opcao.get("codigoEscolha", ""),
 	}
 	http.request(API_URL + "/jogada", ["Content-Type: application/json"], HTTPClient.METHOD_POST, JSON.stringify(payload))
 
@@ -125,3 +125,12 @@ func _sincronizar_atributos_do_json(dados_save: Dictionary) -> void:
 		notas = float(attr.get("indiceNotas", notas))
 		dinheiro = float(attr.get("dinheiro", dinheiro))
 	atributos_atualizados.emit()
+
+func registrar_fim_no_backend(ultima_cena_concluida: bool = true) -> void:
+	if save_id == -1:
+		return
+	var http := HTTPRequest.new()
+	add_child(http)
+	http.request_completed.connect(func(_res, _code, _headers, _body): http.queue_free())
+	var url := API_URL + "/" + str(save_id) + "/finalizar?ultimaCena=" + str(ultima_cena_concluida)
+	http.request(url, [], HTTPClient.METHOD_POST)

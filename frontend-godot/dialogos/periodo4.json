@@ -1,8 +1,11 @@
-{
+{	
+	"codigoEvento": "periodo4_escolha_estagio",
+	"tipoEvento": "ESCOLHA",
 	"narrador": "Narrador",
 	"texto": "Todos os seus amigos já estão fazendo estágio. O grupo da turma só fala em vaga, currículo e experiência. E você?",
 	"opcoes": [
 		{
+			"codigoEscolha": "aceitar_estagio",
 			"texto": "Aceitar o estágio",
 			"texto_bloqueado": "Estágio (sem tempo na grade)",
 			"requer": {"tempo_min": 30},
@@ -11,11 +14,13 @@
 			"flag": "estagio"
 		},
 		{
+			"codigoEscolha": "focar_estudos",
 			"texto": "Focar nos estudos",
 			"consequencia": "Enquanto todos postam foto de crachá, você domina a matéria. Zero likes, muito conhecimento.",
 			"efeito": {"sanidade": 5, "notas": 25, "tempo": -5, "dinheiro": 0}
 		},
 		{
+			"codigoEscolha": "montar_startup",
 			"texto": "Montar uma startup com colegas",
 			"consequencia": "Vocês criaram um grupo, um logo e uma dívida de pizza. Nasceu uma empresa.",
 			"efeito": {"sanidade": -15, "notas": -10, "tempo": -25, "dinheiro": -60},

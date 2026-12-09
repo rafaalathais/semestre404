@@ -85,10 +85,10 @@ class FimDeJogoServiceTest {
     @Test
     // Deve identificar corretamente se o save está no capítulo da última cena
     void deveVerificarSeEstaNaUltimaCena() {
-        save.setCapituloAtual("periodo_4");
+        save.setEventoAtual("cena_final");
         assertFalse(fimDeJogoService.estaNaUltimaCena(save));
 
-        save.setCapituloAtual(FimDeJogoService.CAPITULO_ULTIMA_CENA);
+        save.setEventoAtual(FimDeJogoService.CAPITULO_ULTIMA_CENA);
         assertTrue(fimDeJogoService.estaNaUltimaCena(save));
     }
 }

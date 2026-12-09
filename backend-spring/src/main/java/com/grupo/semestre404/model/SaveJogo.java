@@ -20,9 +20,8 @@ public class SaveJogo {
     @Embedded
     private JogadorAtributos jogadorAtributos;
 
-    private String codigoEvento; // codigo do dialogo ou da carta
+    private String codigoEvento; // codigo do dialogo
     private String codigoEscolha;
-    private String codigoCapitulo;
     private String tituloFinalAlcancado; // Salva o texto do final no MySQL
 
     // Grade escolhida pelo jogador (vem da branch-bianca)
@@ -38,8 +37,7 @@ public class SaveJogo {
     public SaveJogo(Jogador jogador) {
         this.jogador = jogador;
         this.jogadorAtributos = JogadorAtributos.inicial();
-        this.codigoEvento = "dialogo_01";
-        this.codigoCapitulo = "cena_01";
+        this.codigoEvento = "cena_01";
         this.codigoEscolha = null;
         this.finalJogador = null;
     }
@@ -57,6 +55,7 @@ public class SaveJogo {
         }
     }
 
+    
     public Long getId() { return id; }
     public Jogador getJogador() { return jogador; }
     public JogadorAtributos getAtributos() { return jogadorAtributos; }
@@ -64,14 +63,11 @@ public class SaveJogo {
 
     public JogadorAtributos getJogadorAtributos() { return jogadorAtributos; }
 
-    public String getCapituloAtual() { return codigoCapitulo; }
-    public void setCapituloAtual(String capituloAtual) { this.codigoCapitulo = capituloAtual; }
-
     public String getCodigoEscolha() { return codigoEscolha; }
     public void setCodigoEscolha(String escolhaAtual) { this.codigoEscolha = escolhaAtual; }
 
-    public String getDialogoAtual() { return codigoEvento; }
-    public void setDialogoAtual(String dialogoAtual) { this.codigoEvento = dialogoAtual; }
+    public String getEventoAtual() { return codigoEvento; }
+    public void setEventoAtual(String eventoAtual) { this.codigoEvento = eventoAtual; }
 
     public DificuldadeGrade getDificuldadeGrade() { return dificuldadeGrade; }
     public void setDificuldadeGrade(DificuldadeGrade dificuldadeGrade) { this.dificuldadeGrade = dificuldadeGrade; }
