@@ -77,13 +77,13 @@ func realizar_login(username: String, senha: String) -> void:
 	http.request(API_URL + "/login", ["Content-Type: application/json"], HTTPClient.METHOD_POST, JSON.stringify(payload))
 
 func enviar_jogada(tipo_evento: String, cod_evento: String, opcao: Dictionary) -> void:
-	var efeitos: Dictionary = opcao.get("efeitos", {})
+	var efeitos: Dictionary = opcao.get("efeitos", opcao.get("efeito", {}))
 	evento_atual = cod_evento
 
 	# 1. Atualização otimista local (a HUD responde imediatamente sem esperar a rede)
 	sanidade = clamp(sanidade + int(efeitos.get("sanidade", 0)), 0, 100)
 	tempo = clamp(tempo + int(efeitos.get("tempo", 0)), 0, 100)
-	notas = clamp(notas + float(efeitos.get("indiceNotas", 0.0)), 0.0, 100.0)
+	notas = clamp(notas + float(efeitos.get("indiceNotas", efeitos.get("notas", 0.0))), 0.0, 100.0)
 	dinheiro = max(dinheiro + float(efeitos.get("dinheiro", 0.0)), -50.0)
 	atributos_atualizados.emit()
 
@@ -110,7 +110,7 @@ func enviar_jogada(tipo_evento: String, cod_evento: String, opcao: Dictionary) -
 		"tipoEvento": tipo_evento,
 		"deltaSanidade": int(efeitos.get("sanidade", 0)),
 		"deltaTempo": int(efeitos.get("tempo", 0)),
-		"deltaIndiceNotas": float(efeitos.get("indiceNotas", 0.0)),
+		"deltaNotas": float(efeitos.get("indiceNotas", efeitos.get("notas", 0.0))),
 		"deltaDinheiro": float(efeitos.get("dinheiro", 0.0)),
 		"deltaCodigoEvento": cod_evento,
 		"deltaCodigoEscolha": opcao.get("codigoEscolha", ""),
@@ -131,6 +131,10 @@ func registrar_fim_no_backend(ultima_cena_concluida: bool = true) -> void:
 		return
 	var http := HTTPRequest.new()
 	add_child(http)
-	http.request_completed.connect(func(_res, _code, _headers, _body): http.queue_free())
+	http.request_completed.connect(func(_res, code, _headers, body):
+		http.queue_free()
+		if code != 200:
+			push_error("Erro ao salvar final (" + str(code) + "): " + body.get_string_from_utf8())
+	)
 	var url := API_URL + "/" + str(save_id) + "/finalizar?ultimaCena=" + str(ultima_cena_concluida)
 	http.request(url, [], HTTPClient.METHOD_POST)

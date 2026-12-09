@@ -1,6 +1,6 @@
 {	
 	"codigoEvento": "periodo4_escolha_estagio",
-	"tipoEvento": "ESCOLHA",
+	"tipoEvento": "DIALOGO",
 	"narrador": "Narrador",
 	"texto": "Todos os seus amigos já estão fazendo estágio. O grupo da turma só fala em vaga, currículo e experiência. E você?",
 	"opcoes": [

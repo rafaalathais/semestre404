@@ -19,8 +19,9 @@ func _process(_delta: float) -> void:
 
 	# Esconde apenas na tela de login; aparece por cima de todas as outras telas
 	var eh_login: bool = cena_atual.scene_file_path.ends_with("tela_login.tscn")
-	visible = not eh_login
-	if eh_login:
+	var eh_menu: bool = cena_atual.scene_file_path.ends_with("menu_principal.tscn")
+	visible = (not eh_login) and (not eh_menu)
+	if eh_login or eh_menu:
 		painel_config.visible = false
 	elif not painel_config.visible:
 		btn_config.visible = true
