@@ -1,11 +1,11 @@
+# Semestre 404
+
 <p align="center">
   <img src="docs/prints/gif-banner-semestre404.gif" alt="Semestre 404" width="100%">
 </p>
 
-# Semestre 404
 **Semestre 404** é um jogo *single-player* nos gêneros **Visual Novel** e **Point-and-Click**, inspirado na dinâmica de o Jogo da Vida. Ambientado no curso de Bacharelado em Tecnologia da Informação (BTI) da UFRN, o jogador assume o papel de um estudante inicialmente 4º que precisa equilibrar quatro métricas fundamentais para qualquer estudante: **Sanidade, Tempo, Notas e Dinheiro**. O jogador escolhe grades curriculares, enfrenta imprevistos e toma decisões de carreira e vida acadêmica.
 
-<center><img src="frontend-godot/assets/cenarios/Cenários%20-%20semestre404/tela_inicial_1.png" width="500"/></center>
 
 ## Tecnologias
 * **Front-end (Jogo):** Godot Engine 4.7 (GDScript, renderizador *Compatibility* para suporte Web/Desktop).
@@ -47,6 +47,24 @@ semestre404/
 * **`Conquista`**: Interface que define os contratos `foiAlcancada` e `getTitulo` para processar se uma conquista foi alcançada e retornar seu respectivo título.
   * **Subclasses Concretas:** `ConquistaMenteSa` e `ConquistaMilionario`
 
+### 2.1 Telas do Jogo
+A interface foi desenvolvida no **Godot Engine** em estilo *pixel art*, com cenários inspirados no campus da UFRN. O fluxo da partida segue: **login → menu → história → orientador → escolha de grade → decisão do período → cartas de sorte ou azar → final → conquistas**. Os atributos (Sanidade, Notas, Tempo e Dinheiro) ficam visíveis no HUD durante a partida.
+
+<p align="center">
+  <img src="docs/prints/print1.login.png" width="48%" alt="Login">
+  <img src="docs/prints/print2.inicio.png" width="48%" alt="Menu inicial">
+</p>
+<p align="center">
+  <img src="docs/prints/print3.fala.png" width="48%" alt="Diálogo com o orientador">
+  <img src="docs/prints/print5.final.png" width="48%" alt="Tela de final">
+</p>
+
+* **Login:** autenticação do jogador via API (`/save-jogo/login`).
+* **Menu inicial:** opções de jogar, continuar ou sair.
+* **Orientador:** diálogos com o Prof. Antônio, que apresenta as regras e o HUD de atributos.
+* **Final:** o desfecho depende dos atributos ao fim da partida.
+  
+
 ### 3. Tratamento de Exceções e Testes Unitários
 * **Exceções:** A classe `RegraJogoException` trata violações de regras de negócio (como credenciais inválidas no login, save inexistente ou saldo insuficiente para cartas), sendo capturada no `SaveJogoController` para retornar respostas HTTP adequadas ao Godot.
 * **Testes Unitários:** Implementados com **JUnit 5** em `src/test/java`, validando os limites de encapsulamento do `JogadorAtributos`, a criação de instâncias na Factory, o polimorfismo das conquistas/finais e o lançamento de exceções.
@@ -56,8 +74,8 @@ semestre404/
 
 * **Arquitetura em Camadas:** Separação entre apresentação (Godot), camada de entrada REST (`controller`), regras de negócio em Java puro (`service`) e persistência (`repository` / `model`), isolando a lógica de domínio da infraestrutura de banco de dados.
 
-### 5. Documentação e Diagrmas UML
-* **Diagramas UML**: Os diagrams das classes mais importantes do projeto com uso dos conceitos de relacinamentos de classes como associação, agregação, herança e composição.
+### 5. Documentação e Diagramas UML
+* **Diagramas UML**: Os diagramas das classes mais importantes do projeto com uso dos conceitos de relacionamentos de classes como associação, agregação, herança e composição.
 * **Documentação**: Documentação do projeto gerado com javadoc a partir do plugin fornecido pelo Maven. `./mvnw javadoc:javadoc "-Ddoclint=none"` gera a documentação que fica localizada originalmente na pasta target/.
 
 ## Como Executar o Projeto
