@@ -34,8 +34,7 @@ semestre404/
 │       │   └── service/     # Regras de negócio, Factory, Conquistas e Finais
 │       └── test/            # Testes unitários com JUnit 5
 ├── frontend-godot/          # Cenas (.tscn), scripts (.gd), roteiros (.json) e assets visuais
-├── docs/                    # Diagramas UML e documentação da arquitetura
-└── slides/                  # Slides da apresentação
+└── docs/                    # Diagramas UML e documentação da arquitetura e slides apresentação
 ```
 ## Arquitetura e Requisitos de POO
 ### 1. Classes Abstratas e Herança
