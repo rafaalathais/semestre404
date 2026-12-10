@@ -55,7 +55,7 @@ semestre404/
 
 ### 5. Documentação e Diagrmas UML
 * **Diagramas UML**: Os diagrams das classes mais importantes do projeto com uso dos conceitos de relacinamentos de classes como associação, agregação, herança e composição.
-* **Documentação**: Documentação do projeto gerado com javadoc a partir do plugin fornecido pelo Maven. `./mvnw javadoc:javadoc "-Ddoclint=none"` gera a documentação que fica localizada originalmente na pasta target/. A documwntação pode ser acessada pela pasta `docs/javadoc/apidocs`
+* **Documentação**: Documentação do projeto gerado com javadoc a partir do plugin fornecido pelo Maven. `./mvnw javadoc:javadoc "-Ddoclint=none"` gera a documentação que fica localizada originalmente na pasta target/. A documwntação pode ser acessada pela pasta `docs/javadoc/apidocs/`
 
 ## Como Executar o Projeto
 
