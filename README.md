@@ -4,10 +4,10 @@
 <center><img src="frontend-godot/assets/cenarios/Cenários%20-%20semestre404/tela_inicial_1.png" width="500"/></center>
 
 ## Tecnologias
-* **Front-end (Jogo):** Godot Engine 4.7 (GDScript, renderizador *Compatibility* para suporte Web/Desktop).
+* **Front-end (Jogo):** Godot Engine 4.7
 * **Back-end (API & Regras de Negócio):** Java e Spring Boot (Spring Web, Spring Data JPA).
-* **Banco de Dados:** MySQL 8+.
-* **Testes unitários:** JUnit 5.
+* **Banco de Dados:** MySQL 8+
+* **Testes unitários:** JUnit 5
 
 ## Versão do Java
 ```
@@ -30,7 +30,8 @@ semestre404/
 │       │   └── service/     # Regras de negócio, Factory, Conquistas e Finais
 │       └── test/            # Testes unitários com JUnit 5
 ├── frontend-godot/          # Cenas (.tscn), scripts (.gd), roteiros (.json) e assets visuais
-└── docs/                    # Diagramas UML e documentação da arquitetura
+├── docs/                    # Diagramas UML e documentação da arquitetura
+└── slides/                  # Slides da apresentação
 ```
 ## Arquitetura e Requisitos de POO
 ### 1. Classes Abstratas e Herança
@@ -54,7 +55,7 @@ semestre404/
 
 ### 5. Documentação e Diagrmas UML
 * **Diagramas UML**: Os diagrams das classes mais importantes do projeto com uso dos conceitos de relacinamentos de classes como associação, agregação, herança e composição.
-* **Documentação**: Documentação do projeto gerado com javadoc a partir do plugin fornecido pelo Maven. `./mvnw javadoc:javadoc "-Ddoclint=none"` gera a documentação que fica localizada originalmente na pasta target/.
+* **Documentação**: Documentação do projeto gerado com javadoc a partir do plugin fornecido pelo Maven. `./mvnw javadoc:javadoc "-Ddoclint=none"` gera a documentação que fica localizada originalmente na pasta target/. A documwntação pode ser acessada pela pasta `docs/javadoc/apidocs`
 
 ## Como Executar o Projeto
 
@@ -87,7 +88,7 @@ Na pasta `backend-spring`, execute:
 
 ### Rodar o Front-end (Godot)
 1. Abra o **Godot Engine 4**, clique em **Importar** e selecione o arquivo `frontend-godot/project.godot`.
-2. Com o back-end rodando na porta `8080`, aperte **F5** no Godot para iniciar o jogo a partir da tela de login ou clique no play presente no canto superir direito.
+2. Com o back-end rodando na porta `8080`, clique no play presente no canto superir direito.
 
 
 ## Autores
