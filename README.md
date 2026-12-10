@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/prints/gif-banner-semestre404.gif" alt="Semestre 404" width="100%">
+</p>
+
 # Semestre 404
 **Semestre 404** é um jogo *single-player* nos gêneros **Visual Novel** e **Point-and-Click**, inspirado na dinâmica de o Jogo da Vida. Ambientado no curso de Bacharelado em Tecnologia da Informação (BTI) da UFRN, o jogador assume o papel de um estudante inicialmente 4º que precisa equilibrar quatro métricas fundamentais para qualquer estudante: **Sanidade, Tempo, Notas e Dinheiro**. O jogador escolhe grades curriculares, enfrenta imprevistos e toma decisões de carreira e vida acadêmica.
 
